@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom AI Autocorrect for Keychron</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d9531e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23fff'%3EAI%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Autocorrect that runs directly on your wired Keychron keyboard. Fixes typos at full typing speed, leaves code alone, and keeps VIA and Keychron Launcher working.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-cap" aria-hidden="true">AI</span>
+        <span>Custom AI Autocorrect for Keychron</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#try-it">Try it</a>
+        <a href="#benefits">What it does</a>
+        <a href="#check-board">Check your board</a>
+        <a href="install.html">Install &amp; Restore</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <!-- Hero -->
+      <section class="hero" style="border-top:none;">
+        <div class="eyebrow">Wired Keychron keyboards &middot; $8 one-time bundle</div>
+        <h1>AI autocorrect inside your wired Keychron.</h1>
+        <p class="hero-lead">
+          Fixes typos as you type at full speed, right on the keyboard. No app, no cloud, no driver, and completely offline. Works on Mac, Windows, Linux, and iPad while keeping VIA and Keychron Launcher working.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#check-board">Check your Keychron &amp; get it ($8)</a>
+          <a class="btn btn-secondary" href="#try-it">Try the typing preview</a>
+          <a class="btn btn-secondary" href="install.html">Install &amp; Restore guide</a>
+        </div>
+      </section>
+
+      <!-- Try-it Interactive Box -->
+      <section id="try-it">
+        <h2 class="section-title">Preview the typing feel right here</h2>
+        <p class="section-sub">
+          Scripted browser preview of how the keyboard responds as you type. Click a preset or type sample typos (like <code>teh</code>, <code>recieve</code>, <code>seperate</code>, or <code>visully</code>), then tap <kbd>Backspace</kbd> once immediately after a fix to undo it.
+        </p>
+
+        <div class="try-box-card">
+          <div class="try-top">
+            <span class="try-title">Interactive typing preview</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="try-clear-btn">Clear</button>
+          </div>
+
+          <div class="preset-row" aria-label="One-click typing examples">
+            <button type="button" class="preset-btn" data-preset="teh quick brwon fox visully ">1. Fast typos (then tap Backspace)</button>
+            <button type="button" class="preset-btn" data-preset="dropped form the ">2. Context fix (then tap Backspace)</button>
+            <button type="button" class="preset-btn" data-preset="git commit -m fix_user_id && kubectl get pods ">3. Code &amp; commands untouched</button>
+          </div>
+
+          <label for="try-it-input" class="hidden">Interactive typing preview</label>
+          <textarea
+            id="try-it-input"
+            class="try-input"
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            placeholder="Click a preset above or type: recieve seperate definately "
+          ></textarea>
+
+          <div class="try-status" id="try-it-status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Live Auto-Playing Demo -->
+      <section id="demo-video">
+        <h2 class="section-title">Watch how the keyboard corrects live</h2>
+        <p class="section-sub">
+          Live browser preview of how the keyboard fixes typos the moment you press Space, undoes a fix with one tap of Backspace, and leaves code and commands untouched. Click inside anytime to type your own text.
+        </p>
+
+        <div class="live-demo-card" id="live-demo-card">
+          <div class="live-demo-bar">
+            <div class="live-demo-meta">
+              <span class="live-demo-dot" id="live-demo-dot" aria-hidden="true"></span>
+              <span class="live-demo-label">Live typing preview</span>
+              <span class="live-demo-stage" id="live-demo-stage">Scrolls into view to play</span>
+            </div>
+            <div class="live-demo-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="live-demo-replay-btn">Replay</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="live-demo-clear-btn">Clear &amp; type</button>
+            </div>
+          </div>
+
+          <div class="live-demo-body">
+            <label for="live-demo-input" class="sr-only">Live autocorrect typing preview</label>
+            <textarea
+              id="live-demo-input"
+              class="live-demo-input"
+              aria-label="Live autocorrect typing preview"
+              rows="4"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              placeholder="Click Replay to watch the live sequence, or start typing here (try: teh quick brwon fox )..."
+            ></textarea>
+
+            <div class="try-status" id="live-demo-status" aria-live="polite"></div>
+            <div class="live-demo-events" id="live-demo-events" aria-label="Corrections shown in this preview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits Grid -->
+      <section id="benefits">
+        <h2 class="section-title">What it does for your typing</h2>
+        <div class="benefit-grid">
+          <div class="benefit-item">
+            <h3>Fixes typos at full speed</h3>
+            <p>Catches messy swaps like <code>recieve</code> and <code>seperate</code>, dropped letters like <code>visully</code>, and real-word context slips like <code>dropped form the</code> as you keep typing.</p>
+          </div>
+          <div class="benefit-item">
+            <h3>Leaves code, commands, and names alone</h3>
+            <p>Identifiers like <code>git_branch</code>, terminal commands like <code>mkdir</code> and <code>kubectl</code>, proper names, and multilingual words stay exactly as typed.</p>
+          </div>
+          <div class="benefit-item">
+            <h3>One-tap Backspace undo</h3>
+            <p>Disagree with a fix? Tap <kbd>Backspace</kbd> once right after a correction and your exact original word comes right back.</p>
+          </div>
+          <div class="benefit-item">
+            <h3>Follows your keyboard everywhere</h3>
+            <p>Plug into a Mac, Windows PC, Linux workstation, locked-down work laptop, or iPad. Autocorrect stays on the keyboard with nothing to install.</p>
+          </div>
+          <div class="benefit-item">
+            <h3>Completely offline</h3>
+            <p>Nothing leaves your desk. Works without accounts, background software, or an internet connection.</p>
+          </div>
+          <div class="benefit-item">
+            <h3>Keeps VIA and Keychron Launcher</h3>
+            <p>Your keymaps, layers, macros, and lighting continue working in VIA and Keychron Launcher, with a dedicated Restore original firmware option anytime.</p>
+          </div>
+        </div>
+
+        <div class="note-banner">
+          <strong>Plain note on Keychron Launcher:</strong> Keymaps, macros, and lighting keep working in Keychron Launcher and VIA. The stock Launcher <strong>Debounce</strong> settings panel is not included in this build.
+        </div>
+      </section>
+
+      <!-- Benefits-only Comparison -->
+      <section id="compare">
+        <h2 class="section-title">How it compares</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>Everyday typing</th>
+                <th>Across computers</th>
+                <th>Code &amp; names</th>
+                <th>Setup &amp; undo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Mac / Windows built-in autocorrect</strong></td>
+                <td>Works well in native apps, often missing in terminals and editors</td>
+                <td>Tied to one computer and OS setting</td>
+                <td>Frequently rewrites code, commands, and names</td>
+                <td>Configured per computer</td>
+              </tr>
+              <tr>
+                <td><strong>Built-in keyboard typo lists</strong></td>
+                <td>Only fixes typos you manually added ahead of time</td>
+                <td>Runs on the keyboard</td>
+                <td>Can rewrite parts of valid words if rules overlap</td>
+                <td>Requires editing typo lists and rebuilding firmware yourself</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>Custom AI Autocorrect for Keychron ($8)</strong></td>
+                <td>Fixes everyday slips and context mistakes at full typing speed</td>
+                <td>Works on Mac, Windows, Linux, and iPad offline</td>
+                <td>Leaves code, commands, names, and multilingual words untouched</td>
+                <td>Browser install in Chrome/Edge, 1-tap Backspace undo, bundled stock restore</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Pre-checkout WebHID Board Checker & Buy Gate -->
+      <section id="check-board">
+        <h2 class="section-title">Check your Keychron before paying</h2>
+        <p class="section-sub">
+          Supports <strong id="supported-count-text">22 wired Keychron boards (1 tested on hardware, 21 in beta)</strong>. Check your exact model first so nobody pays for an unsupported board.
+        </p>
+
+        <div class="card">
+          <div class="browser-warning hidden" id="webhid-browser-note">
+            Automatic USB detection works in Google Chrome and Microsoft Edge on desktop. Pick your exact Keychron model from the dropdown below instead.
+          </div>
+
+          <div class="checker-controls">
+            <button type="button" class="btn btn-dark" id="webhid-check-btn">Check My Keyboard (USB)</button>
+            <div class="select-wrap">
+              <label for="board-select">Or pick your Keychron model from the list</label>
+              <select id="board-select">
+                <option value="">Choose your Keychron model...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="result-box" id="checker-result" aria-live="polite"></div>
+
+          <div class="buy-bar">
+            <div>
+              <div class="price-tag">$8 <span style="font-size:0.9rem;font-weight:500;color:var(--ink-soft);">one-time via Gumroad</span></div>
+              <div class="price-note" id="buy-gate-hint">
+                Checkout stays locked until your Keychron model is confirmed supported.
+              </div>
+            </div>
+            <a class="btn btn-primary is-disabled" id="gumroad-buy-btn" href="#check-board" aria-disabled="true">
+              Check your Keychron first to unlock ($8)
+            </a>
+          </div>
+        </div>
+
+        <div class="series-grid" id="board-directory"></div>
+
+        <div class="note-banner" id="unsupported-list"></div>
+      </section>
+
+      <!-- Install & restore summary -->
+      <section id="reversible">
+        <h2 class="section-title">5-minute browser install, reversible anytime</h2>
+        <p class="section-sub">
+          Your $8 Gumroad download includes the compiled autocorrect firmware for your board plus the matching official stock Keychron firmware. Install from Chrome or Edge using our step-by-step page, and switch back to original Keychron firmware whenever you want.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-secondary" href="install.html">Open Install &amp; Restore Guide</a>
+          <a class="btn btn-restore" href="install.html#restore-section">Restore Original Firmware</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Built by Utkarsha Kumar.</strong> Independent project, not affiliated with or endorsed by Keychron.
+      </div>
+      <div>
+        Questions or beta quirk? Contact <span id="footer-support-email"><a href="mailto:pnlutkarsh@gmail.com">pnlutkarsh@gmail.com</a></span>
+        &middot; <a href="install.html">Install &amp; Restore</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/try-it.js"></script>
+  <script src="js/board-checker.js"></script>
+  <script>
+    (function () {
+      var cfg = window.SITE_CONFIG || {};
+      var emailEl = document.getElementById("footer-support-email");
+      if (emailEl && cfg.supportEmail && cfg.supportEmail.indexOf("PASTE_") !== 0) {
+        emailEl.innerHTML = '<a href="mailto:' + cfg.supportEmail + '">' + cfg.supportEmail + "</a>";
+      }
+
+      var tryInput = document.getElementById("try-it-input");
+      var tryStatus = document.getElementById("try-it-status");
+      var clearBtn = document.getElementById("try-clear-btn");
+      var demo = window.TryItDemo ? window.TryItDemo.attach(tryInput, tryStatus) : null;
+      if (demo) {
+        document.querySelectorAll("[data-preset]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            demo.typePreset(btn.getAttribute("data-preset"));
+          });
+        });
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function () { demo.clear(); });
+        }
+      }
+
+      var liveSection = document.getElementById("demo-video");
+      var liveInput = document.getElementById("live-demo-input");
+      var liveStatus = document.getElementById("live-demo-status");
+      var liveStage = document.getElementById("live-demo-stage");
+      var liveDot = document.getElementById("live-demo-dot");
+      var liveEvents = document.getElementById("live-demo-events");
+      var liveReplayBtn = document.getElementById("live-demo-replay-btn");
+      var liveClearBtn = document.getElementById("live-demo-clear-btn");
+
+      if (window.TryItDemo && liveInput) {
+        var MAX_EVENT_CHIPS = 8;
+        var hasAutoPlayed = false;
+        var observer = null;
+
+        function markAutoPlayConsumed() {
+          hasAutoPlayed = true;
+          if (observer) {
+            observer.disconnect();
+            observer = null;
+          }
+        }
+
+        function appendEventChip(ev) {
+          if (!liveEvents) return;
+          var label = "";
+          if (ev.kind === "fixed") {
+            label = "Fixed: " + ev.from + " -> " + ev.to;
+          } else if (ev.kind === "undone") {
+            label = "1-tap Backspace undo: " + ev.from + " -> " + ev.to;
+          } else if (ev.kind === "kept" && ev.token !== "const") {
+            label = "Untouched: " + ev.token;
+          }
+          if (!label) return;
+          while (liveEvents.children.length >= MAX_EVENT_CHIPS) {
+            liveEvents.removeChild(liveEvents.firstChild);
+          }
+          var chip = document.createElement("span");
+          chip.className = "try-pill " + ev.kind;
+          chip.textContent = label;
+          liveEvents.appendChild(chip);
+        }
+
+        function setUserTurn() {
+          markAutoPlayConsumed();
+          if (liveDot) liveDot.classList.remove("is-playing");
+          if (liveStage) liveStage.textContent = "Your turn: type freely";
+        }
+
+        var liveDemo = window.TryItDemo.attach(liveInput, liveStatus, {
+          defaultHint: "Type anywhere above, or tap Backspace right after a fix to undo.",
+          onEvent: appendEventChip,
+          onUserInterrupt: setUserTurn
+        });
+
+        liveInput.addEventListener("focus", function () {
+          if (!liveDemo.isPlaying()) setUserTurn();
+        });
+        liveInput.addEventListener("input", function () {
+          if (!liveDemo.isPlaying()) setUserTurn();
+        });
+
+        var LIVE_SCRIPT = [
+          { type: "label", text: "1/3 Fixing typos the moment Space is pressed" },
+          { type: "text", value: "teh quick brwon fox " },
+          { type: "pause", ms: 550 },
+          { type: "label", text: "2/3 One tap of Backspace undoes a fix" },
+          { type: "text", value: "\nrecieve " },
+          { type: "pause", ms: 650 },
+          { type: "backspace", afterMs: 650 },
+          { type: "label", text: "3/3 Code and commands stay untouched" },
+          { type: "text", value: "\nkubectl get pods\nconst user_id = \"mk_prod\"" }
+        ];
+
+        function runLiveDemo() {
+          markAutoPlayConsumed();
+          if (liveEvents) liveEvents.textContent = "";
+          if (liveDot) liveDot.classList.add("is-playing");
+          liveDemo.playSequence(LIVE_SCRIPT, {
+            charDelayMs: 50,
+            focusInput: false,
+            onStepLabel: function (txt) {
+              if (liveStage) liveStage.textContent = txt;
+            },
+            onComplete: function () {
+              if (liveDot) liveDot.classList.remove("is-playing");
+              if (liveStage) liveStage.textContent = "Preview complete";
+              if (liveStatus) {
+                liveStatus.textContent = "Type anywhere above, or tap Backspace right after a fix to undo.";
+              }
+            }
+          });
+        }
+
+        if (liveReplayBtn) {
+          liveReplayBtn.addEventListener("click", function () {
+            runLiveDemo();
+          });
+        }
+        if (liveClearBtn) {
+          liveClearBtn.addEventListener("click", function () {
+            markAutoPlayConsumed();
+            if (liveEvents) liveEvents.textContent = "";
+            setUserTurn();
+            liveDemo.clear();
+          });
+        }
+
+        if (typeof IntersectionObserver !== "undefined" && liveSection) {
+          observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && !hasAutoPlayed) {
+                runLiveDemo();
+              }
+            });
+          }, { threshold: 0.35 });
+          observer.observe(liveSection);
+        } else {
+          runLiveDemo();
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

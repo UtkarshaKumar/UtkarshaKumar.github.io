@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install &amp; Restore | Custom AI Autocorrect for Keychron</title>
+  <meta name="description" content="Step-by-step browser install and Restore original firmware guide for wired Keychron keyboards.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-cap" aria-hidden="true">AI</span>
+        <span>Custom AI Autocorrect for Keychron</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Product page</a>
+        <a href="#install-steps" class="active">Install guide</a>
+        <a href="#restore-section">Restore original firmware</a>
+        <a href="#fallback-guide">Safari / Firefox fallback</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" style="border-top:none;padding-bottom:24px;">
+        <div class="eyebrow">Post-purchase install &amp; rollback &middot; Chrome or Edge</div>
+        <h1>Install from your browser. Restore anytime.</h1>
+        <p class="hero-lead">
+          Follow the numbered steps below one action at a time (about 5 minutes). Every bundle includes both your board's autocorrect firmware and the official stock Keychron firmware so you can always switch back.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#install-steps">Start Guided Install</a>
+          <a class="btn btn-restore" href="#restore-section">Restore Original Firmware</a>
+        </div>
+      </section>
+
+      <section id="install-steps">
+        <div class="browser-warning hidden" id="install-browser-warning">
+          <strong>Use Google Chrome or Microsoft Edge for browser flashing.</strong> Your current browser does not support WebUSB. Use the <a href="#fallback-guide">Keychron Launcher / QMK Toolbox fallback guide</a> at the bottom of this page instead.
+        </div>
+
+        <div class="step-list">
+          <!-- Step 1 -->
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h3>Buy and unzip your download</h3>
+              <p>After purchasing on Gumroad ($8), download the zip file and double-click it to unzip it on your computer.</p>
+              <div class="step-sees">
+                <strong>What you see:</strong> A top-level <code>README-INSTALL-AND-RESTORE.txt</code> guide plus one folder for your Keychron model containing two <code>.bin</code> files: <code>*-autocorrect.bin</code> (to install) and <code>*-stock-original.bin</code> (official Keychron firmware to restore anytime).
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h3>Open this page in Chrome or Edge and plug in wired</h3>
+              <p>Open this Install page in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong>. Plug your Keychron directly into a USB port on your computer with a data USB cable (skip unpowered USB hubs if possible).</p>
+              <div class="step-sees">
+                <strong>What you see:</strong> Your keyboard lights up and types normally.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h3>Back up your VIA layout first (recommended)</h3>
+              <p>Updating firmware resets custom keymaps and macros stored on the board. Before flashing, open <a id="launcher-backup-link" href="https://launcher.keychron.com/" target="_blank" rel="noopener noreferrer">Keychron Launcher</a>, connect your keyboard, open <strong>Save / Load</strong>, and click <strong>Save Current Layout</strong> to download a backup JSON file.</p>
+              <div class="step-sees">
+                <strong>What you see:</strong> A small <code>.json</code> layout backup saved in your Downloads folder. You can reload it in Keychron Launcher after Step 6.
+              </div>
+              <p style="margin:0;font-size:0.88rem;">Note: Keymaps, macros, and lighting keep working in Keychron Launcher and VIA. The stock Launcher Debounce panel is not included in the autocorrect firmware.</p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h3>Select your Keychron board</h3>
+              <p>Detect your connected keyboard or pick it from the list. This loads your board's reset instructions and checks that you pick the matching <code>.bin</code> file in Step 6.</p>
+              <div class="checker-controls" style="margin-top:10px;margin-bottom:0;">
+                <button type="button" class="btn btn-secondary btn-sm" id="install-detect-btn">Detect Connected Keychron</button>
+                <div class="select-wrap">
+                  <label for="install-board-select" class="hidden">Select your Keychron board</label>
+                  <select id="install-board-select">
+                    <option value="">Choose your Keychron model...</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flasher-log" id="install-detect-status" aria-live="polite" style="margin-top:8px;"></div>
+              <div class="step-sees">
+                <strong>What you see:</strong> Your exact Keychron model appears in Step 5 with its reset steps and the exact <code>.bin</code> filenames expected in Step 6 and Step 8.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="step-card">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <h3>Put your keyboard into Bootloader Mode</h3>
+              <div id="bootloader-instructions"></div>
+              <div class="step-sees">
+                <strong>What you see:</strong> Your keyboard's backlight turns completely off and pressing keys does nothing. That is normal and means the keyboard is ready to receive firmware.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="step-card" id="step-6-flash">
+            <div class="step-num">6</div>
+            <div class="step-body">
+              <h3>Install Autocorrect Firmware</h3>
+              <p>Choose your board's <strong>Autocorrect firmware</strong> <code>.bin</code> file from Step 1, connect to the bootloader, and click Install. Do not unplug the cable while the progress bar moves.</p>
+
+              <div class="browser-warning hidden" id="step-6-board-note">
+                <strong>Required first:</strong> Pick or detect your Keychron model in <a href="#install-steps">Step 4</a> so we can verify your <code>.bin</code> file and keyboard hardware match before flashing.
+              </div>
+
+              <div class="browser-warning hidden" id="windows-driver-note">
+                <strong>Windows tip:</strong> If <strong>STM32 BOOTLOADER</strong> does not show up or fails to connect in Chrome on Windows, use <a href="#fallback-guide">QMK Toolbox (Option A below)</a>, which installs the Windows keyboard bootloader driver automatically.
+              </div>
+
+              <div class="flasher-panel">
+                <div class="select-wrap">
+                  <label for="install-file-input">Choose your downloaded Autocorrect <code>.bin</code> file</label>
+                  <input type="file" id="install-file-input" accept=".bin">
+                </div>
+
+                <div class="flasher-row">
+                  <button type="button" class="btn btn-dark" id="install-connect-btn">1. Connect Bootloader</button>
+                  <button type="button" class="btn btn-primary" id="install-flash-btn" disabled>2. Install Autocorrect Firmware</button>
+                </div>
+
+                <div class="progress-track" aria-label="Install progress">
+                  <div class="progress-fill" id="install-progress-fill"></div>
+                </div>
+                <div class="flasher-log" id="install-flash-log" aria-live="polite">Waiting for your .bin file and bootloader connection.</div>
+              </div>
+
+              <div class="step-sees">
+                <strong>What you see:</strong> In Chrome or Edge's popup, pick <strong>STM32 BOOTLOADER</strong> (or <strong>STM32 DFU</strong>) and click Connect. The bar runs through erasing and writing, then your keyboard lights come back on and it reconnects automatically in about 5 seconds.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 7 -->
+          <div class="step-card">
+            <div class="step-num">7</div>
+            <div class="step-body">
+              <h3>Confirm it works</h3>
+              <p>Click inside the plain box below and type <code>teh </code> (followed by Space) on your newly flashed keyboard. Then tap <kbd>Backspace</kbd> once.</p>
+              <label for="confirm-try-input" class="hidden">Test your flashed keyboard</label>
+              <input
+                type="text"
+                id="confirm-try-input"
+                spellcheck="false"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                placeholder="Click here and type: teh "
+                style="font-family:var(--font-mono);"
+              >
+              <div class="try-status" id="confirm-try-status" aria-live="polite">
+                <span>This box has no browser scripts fixing your text, so any correction comes straight from your keyboard.</span>
+              </div>
+              <div class="step-sees">
+                <strong>What you see:</strong> <code>teh </code> turns into <code>the </code> right as you type, and one tap of <kbd>Backspace</kbd> reverts it back. Optional: open Keychron Launcher and reload the layout <code>.json</code> you saved in Step 3.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 8: Prominent Restore Original Firmware -->
+          <div class="step-card restore-card" id="restore-section">
+            <div class="step-num">8</div>
+            <div class="step-body">
+              <h3>Restore Original Firmware (rollback anytime)</h3>
+              <p>Want to go back to factory Keychron firmware at any point? Put your keyboard into Bootloader Mode (Step 5), choose the <strong>Official Stock Keychron</strong> <code>.bin</code> included in your download, and click Restore.</p>
+
+              <div class="flasher-panel" style="border-color:var(--warn-border);background:#fff;">
+                <div class="select-wrap">
+                  <label for="restore-file-input">Choose your bundled Official Stock Keychron <code>.bin</code> file</label>
+                  <input type="file" id="restore-file-input" accept=".bin">
+                </div>
+
+                <div class="flasher-row">
+                  <button type="button" class="btn btn-secondary" id="restore-connect-btn">1. Connect Bootloader</button>
+                  <button type="button" class="btn btn-restore" id="restore-flash-btn" disabled>2. Restore Original Firmware</button>
+                </div>
+
+                <div class="progress-track" aria-label="Restore progress">
+                  <div class="progress-fill" id="restore-progress-fill" style="background:var(--warn);"></div>
+                </div>
+                <div class="flasher-log" id="restore-flash-log" aria-live="polite">Choose your stock .bin file and connect Bootloader Mode to restore factory firmware.</div>
+              </div>
+
+              <div class="step-sees">
+                <strong>What you see:</strong> Progress reaches 100% and your keyboard restarts back to factory Keychron firmware. To bring back your saved keymaps and macros, reload the backup <code>.json</code> you saved in Step 3 via <a href="https://launcher.keychron.com/" target="_blank" rel="noopener noreferrer">Keychron Launcher</a> (<strong>Save / Load</strong> -> <strong>Load</strong>). Even if a flash is ever interrupted, holding <kbd>Esc</kbd> (or the Spacebar Reset button) while plugging in always brings Bootloader Mode back.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alternative flashing & restore options -->
+      <section id="fallback-guide">
+        <h2 class="section-title">Alternative flashing &amp; restore options</h2>
+        <p class="section-sub">
+          Use Option A for Safari, Firefox, or if Windows needs a bootloader driver. Use Option B in Chrome or Edge to restore official factory firmware directly from Keychron.
+        </p>
+
+        <details>
+          <summary>Option A: Flash with QMK Toolbox (Safari / Firefox / Windows fallback)</summary>
+          <ol style="margin-top:10px;padding-left:20px;">
+            <li>Download <a id="toolbox-fallback-link" href="https://github.com/qmk/qmk_toolbox/releases" target="_blank" rel="noopener noreferrer">QMK Toolbox</a> (on Windows, allow it to install keyboard bootloader drivers when asked).</li>
+            <li>Open QMK Toolbox and click <strong>Open</strong> to pick either your Autocorrect <code>.bin</code> or your Official Stock Keychron <code>.bin</code>.</li>
+            <li>Put your Keychron into Bootloader Mode (Step 5: hold <kbd>Esc</kbd> while plugging in, or use the Reset button under the Spacebar).</li>
+            <li>Wait for the yellow message showing a bootloader device connected, then click <strong>Flash</strong>.</li>
+            <li>Wait for "Flash complete" and your keyboard lights to return.</li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>Option B: Restore stock firmware via Keychron Launcher</summary>
+          <ol style="margin-top:10px;padding-left:20px;">
+            <li>Open <a id="launcher-fallback-link" href="https://launcher.keychron.com/" target="_blank" rel="noopener noreferrer">Keychron Launcher</a> in Chrome or Edge.</li>
+            <li>Connect your keyboard, open the <strong>Firmware Update</strong> tab, and follow Keychron's built-in prompts to reflash official factory firmware.</li>
+          </ol>
+        </details>
+
+        <div class="note-banner">
+          Hit a quirk on a Beta board or need help restoring? Send a screenshot and your Keychron model to <span id="install-support-email"><a href="mailto:pnlutkarsh@gmail.com">pnlutkarsh@gmail.com</a></span>.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Built by Utkarsha Kumar.</strong> Independent project, not affiliated with or endorsed by Keychron.
+      </div>
+      <div>
+        <a href="index.html">Back to product page</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/webdfu-flasher.js"></script>
+  <script src="js/install-page.js"></script>
+</body>
+</html>

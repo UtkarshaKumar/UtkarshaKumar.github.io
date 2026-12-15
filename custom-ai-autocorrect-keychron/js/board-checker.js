@@ -163,11 +163,11 @@
           buyBtn.href = cfg.gumroadUrl;
           buyBtn.target = "_blank";
           buyBtn.rel = "noopener noreferrer";
-          buyBtn.textContent = "Buy for " + (cfg.priceDisplay || "$8") + " on Gumroad";
+          buyBtn.textContent = "Continue on Gumroad";
         } else {
           buyBtn.href = "#gumroad-checkout";
           buyBtn.removeAttribute("target");
-          buyBtn.textContent = "Buy for " + (cfg.priceDisplay || "$8") + " on Gumroad";
+          buyBtn.textContent = "Continue on Gumroad";
         }
         if (buyHintEl) {
           buyHintEl.innerHTML = hasRealGumroad
@@ -179,7 +179,7 @@
         buyBtn.setAttribute("aria-disabled", "true");
         buyBtn.href = "#check-board";
         buyBtn.removeAttribute("target");
-        buyBtn.textContent = "Check your Keychron first to unlock (" + (cfg.priceDisplay || "$8") + ")";
+        buyBtn.textContent = "Check your Keychron first";
         if (buyHintEl) {
           buyHintEl.textContent = "Checkout stays locked until your Keychron model is confirmed supported so nobody pays for an unsupported board.";
         }
@@ -203,7 +203,7 @@
         resultEl.innerHTML =
           '<p style="margin:0 0 8px;"><span class="badge badge-verified">Supported: Tested on hardware</span>' + viaTag + "</p>" +
           '<p style="margin:0 0 8px;"><strong>' + safeName + "</strong> is supported and tested on a real keyboard.</p>" +
-          '<p style="margin:0;font-size:0.92rem;">Your ' + escapeHtml(cfg.priceDisplay || "$8") + " bundle includes both the autocorrect firmware and the official stock Keychron restore file, plus the browser install and restore page. VIA and Keychron Launcher keep working for keymaps, macros, and lighting (the Launcher Debounce panel is not included).</p>";
+          '<p style="margin:0;font-size:0.92rem;">The bundle includes both the autocorrect firmware and the official stock Keychron restore file, plus the browser install and restore page. VIA and Keychron Launcher keep working for keymaps, macros, and lighting (the Launcher Debounce panel is not included).</p>';
         rememberSelectedBoard(board.slug);
         setBuyUnlocked(true, board.name);
         return;

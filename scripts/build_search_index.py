@@ -55,6 +55,8 @@ def main():
     for f in sorted((ROOT / "case-studies").glob("*.html")):
         items.append(page(f"case-studies/{f.name}", "Guide", r"<body[^>]*>(.*?)</body>"))
     items.append(page("experience.html", "Experience", r"<body[^>]*>(.*?)</body>"))
+    items.append(page("about.html", "Experience", r"<main[^>]*>(.*?)</main>"))
+    items.append(page("contact.html", "Experience", r"<main[^>]*>(.*?)</main>"))
     items += projects()
     items.sort(key=lambda i: i["date"], reverse=True)
     OUT.write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

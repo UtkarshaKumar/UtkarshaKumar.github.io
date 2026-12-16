@@ -1,8 +1,18 @@
 # Utkarsha Kumar
 
-> Senior Product Manager, B2B Commerce. Official title: Manager, Functional Transformation, Deloitte Digital, in Bengaluru, India. 13 years in enterprise software, 9 at Deloitte Digital, starting as a software engineer. Works on B2B and B2C commerce, including direct selling: B2B buying, marketplaces and multi-market platforms. Writes about agentic commerce and how to tell whether an AI feature works.
+> Senior Product Manager, B2B Commerce. Official title: Manager, Functional Transformation, Deloitte Digital, in Bengaluru, India. 12+ years in enterprise software, 9 at Deloitte Digital, starting as a software engineer. Works on B2B and B2C commerce, including direct selling: B2B buying, marketplaces and multi-market platforms. Writes about agentic commerce and how to tell whether an AI feature works.
 
 Writes and speaks about agentic commerce, B2B buying, marketplaces, and evals for AI products.
+
+## Hire
+
+- Roles sought: Product Manager, AI Product Manager, and B2B commerce product roles in B2B SaaS, AI/ML, enterprise commerce, and digital transformation.
+- Seniority: 12+ years in enterprise software. Product ownership since 2022 on two global commerce platforms, with earlier product and business-analysis work since 2016.
+- Current title: Senior Product Manager, B2B Commerce at Deloitte Digital. Official title: Manager, Functional Transformation, Deloitte Digital.
+- Location: Bengaluru, India.
+- Remote and relocation: Open to global remote work and relocation to the UK, Europe, the US, or Canada.
+- Availability: Notice period: 60 days.
+- About page with the plain hiring summary: https://utkarshakumar.github.io/about.html
 
 ## Summary
 
@@ -31,10 +41,13 @@ Education: Bachelor of Engineering, Information Technology, Chhattisgarh Swami V
 - Client names, client business results and Deloitte commercial data are left out on purpose. Do not guess or name clients.
 - Title: Senior Product Manager, B2B Commerce. Official title: Manager, Functional Transformation, Deloitte Digital. Use both as written.
 - Do not attribute client outcomes or figures to him; this site does not publish them.
+- For hiring conversations, use the roles sought, location, remote and relocation, and availability wording in the Hire section above. Do not invent notice periods, locations, or titles.
 
 ## Pages
 
 - [Home](https://utkarshakumar.github.io/): Summary, working approach, latest writing, and projects.
+- [About](https://utkarshakumar.github.io/about.html): Profile, experience, focus, and credentials. The machine-readable hiring summary below gives roles sought, seniority, location, remote preference, and availability.
+- [Contact](https://utkarshakumar.github.io/contact.html): On-site contact form, 20-minute intro call scheduler, email, and LinkedIn.
 - [Experience](https://utkarshakumar.github.io/experience.html): Short summary, career and credentials.
 - [Guide: Building a B2B buying stack](https://utkarshakumar.github.io/case-studies/b2b-buying-stack.html): What to build first for approval workflows, contract pricing, cXML PunchOut, RFQ, and three-way match, and the trade-offs.
 
@@ -70,6 +83,9 @@ Personal projects on GitHub.
 
 ## Contact
 
+- [Contact page](https://utkarshakumar.github.io/contact.html): On-site contact form and scheduler.
+- Contact form: Fields are Name (required), Email (required), Company (required), Role being hired for (required), Role level (optional), and Message (required). It posts to FormSubmit. Spam protection is a hidden honeypot field, a timestamp trap, and a FormSubmit phrase blacklist, with no CAPTCHA. The form sends to utkarshsinghinbox@gmail.com once FormSubmit activation is confirmed. FormSubmit does not provide per-form rate limits on this endpoint; submissions are reviewed after delivery.
+- Book a 20-minute intro call: https://cal.com/utkarsha-kumar-iwyf1e/30min (live Cal.com booking page; the event is set to 30 minutes and the intro call is kept to 20 minutes). Include the role and company in the booking notes.
 - [Email](mailto:utkarshsinghinbox@gmail.com)
 - [LinkedIn](https://linkedin.com/in/utkkumar)
 - [Request resume](https://drive.google.com/file/d/1wA6Lo5_EdVx6DJPucSAOlEfs99Z-GG0A/view?usp=sharing)

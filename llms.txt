@@ -94,3 +94,4 @@ Personal projects on GitHub.
 
 - [GitHub](https://github.com/UtkarshaKumar): Source for the personal projects above.
 - [Medium](https://medium.com/@utkarshsingh_96177): Mirror of some essays.
+- [X](https://x.com/uksinghIn): Updates on X.

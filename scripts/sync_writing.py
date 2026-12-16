@@ -577,6 +577,7 @@ $jsonld
       <a href="https://linkedin.com/in/utkkumar" target="_blank" rel="noopener" class="m-accent">LinkedIn &#8599;</a>
       <a href="https://github.com/UtkarshaKumar" target="_blank" rel="noopener" class="m-accent">GitHub &#8599;</a>
       <a href="https://medium.com/@utkarshsingh_96177" target="_blank" rel="noopener" class="m-accent">Medium &#8599;</a>
+      <a href="https://x.com/uksinghIn" target="_blank" rel="noopener" class="m-accent">X &#8599;</a>
       <a href="mailto:utkarshsinghinbox@gmail.com" class="m-accent">Email</a>
     </div>
   </nav>
@@ -611,6 +612,7 @@ $body_html
         <a href="mailto:utkarshsinghinbox@gmail.com" class="footer-link">Email</a>
         <a href="https://github.com/UtkarshaKumar" target="_blank" rel="noopener" class="footer-link">GitHub</a>
         <a href="https://medium.com/@utkarshsingh_96177" target="_blank" rel="noopener" class="footer-link">Medium</a>
+        <a href="https://x.com/uksinghIn" target="_blank" rel="noopener" class="footer-link">X</a>
       </div>
       <p class="footer-copy">&copy; 2026 Utkarsha Kumar &middot; All rights reserved</p>
     </div>

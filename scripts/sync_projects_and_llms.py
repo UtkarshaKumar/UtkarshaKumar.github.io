@@ -25,6 +25,17 @@ SITE_URL = "https://utkarshakumar.github.io/"
 GITHUB_REPOS_API = "https://api.github.com/users/UtkarshaKumar/repos?type=owner&per_page=100"
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 HOMEPAGE_PROJECT_COUNT = 3
+# First-party product pages on this site, shown before the GitHub repos.
+LOCAL_PROJECTS = [
+    {
+        "name": "Custom AI Autocorrect for Keychron",
+        "href": "custom-ai-autocorrect-keychron/index.html",
+        "url": SITE_URL + "custom-ai-autocorrect-keychron/",
+        "description": "Autocorrect firmware for wired Keychron keyboards. Fixes typos at full typing speed, leaves code and commands alone, keeps VIA and Keychron Launcher working, and runs offline on Mac, Windows, Linux, and iPad.",
+        "tag": "QMK",
+        "tag_color": "#F0B323",
+    },
+]
 # The only repos shown, in this order. Add a repo name here to feature it.
 FEATURED = ["shopsense-ai", "b2b-commerce-seo-best-practices", "cloudnest", "pagesmith", "nudge-pro"]
 # One plain line per project. Repos without one fall back to the GitHub description.
@@ -113,6 +124,21 @@ def description(repo):
     return without_dashes(desc)
 
 
+def render_local_project_row(project):
+    return (
+        f'<a href="{html_lib.escape(project["href"])}" class="prow">'
+        f'<span class="pname">{html_lib.escape(project["name"])}</span>'
+        f'<span class="pdesc">{html_lib.escape(project["description"])}</span>'
+        f'<span class="plang"><span class="lang-dot" style="background:{project["tag_color"]}"></span>'
+        f'{html_lib.escape(project["tag"])}</span></a>'
+    )
+
+
+def render_llms_local_project_row(project):
+    row = f"- {md_link(project['name'], project['url'])}"
+    return f"{row}: {project['description']}" if project["description"] else row
+
+
 def render_project_row(repo):
     lang = repo.get("language")
     lang_html = (
@@ -135,13 +161,15 @@ def render_llms_project_row(repo):
 
 
 def projects_jsonld(projects):
+    entries = [(p["name"], p["url"]) for p in LOCAL_PROJECTS]
+    entries += [(display_name(r), r["html_url"]) for r in projects]
     data = {
         "@context": "https://schema.org",
         "@type": "ItemList",
         "name": "Projects by Utkarsha Kumar",
         "itemListElement": [
-            {"@type": "ListItem", "position": i, "name": display_name(r), "url": r["html_url"]}
-            for i, r in enumerate(projects, 1)
+            {"@type": "ListItem", "position": i, "name": name, "url": url}
+            for i, (name, url) in enumerate(entries, 1)
         ],
     }
     return ('<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2)
@@ -158,7 +186,9 @@ def main():
     projects = fetch_featured_projects()
     if projects is not None:
         empty = '<div class="wlist-empty">No featured projects at this time.</div>'
-        rows = [render_project_row(r) for r in projects]
+        rows = [render_local_project_row(p) for p in LOCAL_PROJECTS] + [render_project_row(r) for r in projects]
+        llms_rows = ([render_llms_local_project_row(p) for p in LOCAL_PROJECTS]
+                     + [render_llms_project_row(r) for r in projects])
         inject(ROOT / "projects.html", "<!-- PROJECT_LIST_START -->", "<!-- PROJECT_LIST_END -->",
                "\n".join(rows) or empty)
         inject(ROOT / "index.html", "<!-- LATEST_PROJECTS_START -->", "<!-- LATEST_PROJECTS_END -->",
@@ -166,7 +196,7 @@ def main():
         inject(ROOT / "projects.html", "<!-- PROJECT_JSONLD_START -->", "<!-- PROJECT_JSONLD_END -->",
                projects_jsonld(projects))
         inject(LLMS, "<!-- PROJECT_LIST_START -->", "<!-- PROJECT_LIST_END -->",
-               "\n".join(render_llms_project_row(r) for r in projects) or "No featured projects at this time.")
+               "\n".join(llms_rows) or "No featured projects at this time.")
 
     print(f"Wrote {len(writing)} llms.txt writing row(s) and "
           f"{'no' if projects is None else len(projects)} project row(s)")

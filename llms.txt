@@ -72,9 +72,10 @@ Education: Bachelor of Engineering, Information Technology, Chhattisgarh Swami V
 
 ## Projects
 
-Personal projects on GitHub.
+Personal projects on GitHub and product pages on this site.
 
 <!-- PROJECT_LIST_START -->
+- [Custom AI Autocorrect for Keychron](https://utkarshakumar.github.io/custom-ai-autocorrect-keychron/): Autocorrect firmware for wired Keychron keyboards. Fixes typos at full typing speed, leaves code and commands alone, keeps VIA and Keychron Launcher working, and runs offline on Mac, Windows, Linux, and iPad.
 - [ShopSense AI](https://github.com/UtkarshaKumar/shopsense-ai): A shopping assistant demo. An agent searches an electronics catalogue and answers with products, comparisons, or bundles.
 - [B2B Commerce SEO Lab](https://github.com/UtkarshaKumar/b2b-commerce-seo-best-practices): A working B2B store with 360 products in English and French that shows SEO for category and product pages.
 - [PageSmith](https://github.com/UtkarshaKumar/pagesmith): A Mac app that opens any HTML file, lets you edit it like a document, and saves it back cleanly.

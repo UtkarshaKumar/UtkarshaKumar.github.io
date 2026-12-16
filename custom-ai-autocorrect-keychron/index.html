@@ -4,9 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Custom AI Autocorrect for Keychron</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d9531e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23fff'%3EAI%3C/text%3E%3C/svg%3E">
-  <meta name="description" content="Autocorrect that runs directly on your wired Keychron keyboard. Fixes typos at full typing speed, leaves code alone, and keeps VIA and Keychron Launcher working.">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23E1242B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='800' fill='%23fff'%3EAI%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Autocorrect firmware for wired Keychron keyboards using a 36KB transformer model. Fixes typos at full typing speed, leaves code alone, and keeps VIA and Keychron Launcher working.">
+  <meta name="theme-color" content="#F3F6FB">
+  <link rel="preload" href="../fonts/bricolage-grotesque/BricolageGrotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/instrument-sans/InstrumentSans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=20261217">
 </head>
 <body>
   <header class="site-header">
@@ -20,7 +23,7 @@
         <a href="#benefits">What it does</a>
         <a href="#check-board">Check your board</a>
         <a href="install.html">Install &amp; Restore</a>
-        <a href="../contact.html">Contact</a>
+        <a href="../contact.html" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
@@ -32,7 +35,7 @@
         <div class="eyebrow">Wired Keychron keyboards</div>
         <h1>AI autocorrect inside your wired Keychron.</h1>
         <p class="hero-lead">
-          Fixes typos as you type at full speed, right on the keyboard. No app, no cloud, no driver, and completely offline. Works on Mac, Windows, Linux, and iPad while keeping VIA and Keychron Launcher working.
+          Fixes typos as you type at full speed, right on the keyboard using a 36KB transformer model. No app, no cloud, no driver, and completely offline. Works on Mac, Windows, Linux, and iPad while keeping VIA and Keychron Launcher working.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#check-board">Check your Keychron</a>
@@ -137,7 +140,7 @@
           </div>
           <div class="benefit-item">
             <h3>Completely offline</h3>
-            <p>Nothing leaves your desk. Works without accounts, background software, or an internet connection.</p>
+            <p>Nothing leaves your desk. A 36KB transformer model runs on the keyboard, so it works without accounts, background software, or an internet connection.</p>
           </div>
           <div class="benefit-item">
             <h3>Keeps VIA and Keychron Launcher</h3>

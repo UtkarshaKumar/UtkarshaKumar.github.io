@@ -31,7 +31,7 @@ LOCAL_PROJECTS = [
         "name": "Custom AI Autocorrect for Keychron",
         "href": "custom-ai-autocorrect-keychron/index.html",
         "url": SITE_URL + "custom-ai-autocorrect-keychron/",
-        "description": "Autocorrect firmware for wired Keychron keyboards. Fixes typos at full typing speed, leaves code and commands alone, keeps VIA and Keychron Launcher working, and runs offline on Mac, Windows, Linux, and iPad.",
+        "description": "Autocorrect firmware for wired Keychron keyboards using a 36KB transformer model. Fixes typos at full typing speed, leaves code and commands alone, keeps VIA and Keychron Launcher working, and runs offline on Mac, Windows, Linux, and iPad.",
         "tag": "QMK",
         "tag_color": "#F0B323",
     },

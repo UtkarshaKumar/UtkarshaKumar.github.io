@@ -92,8 +92,8 @@
   "type": "Project",
   "date": "",
   "url": "custom-ai-autocorrect-keychron/index.html",
-  "description": "Autocorrect firmware for wired Keychron keyboards. Fixes typos at full typing speed, leaves code and commands alone, keeps VIA and Keychron Launcher working, and runs offline on Mac, Windows, Linux, and iPad.",
-  "body": "Autocorrect firmware for wired Keychron keyboards. Fixes typos at full typing speed, leaves code and commands alone, keeps VIA and Keychron Launcher working, and runs offline on Mac, Windows, Linux, and iPad."
+  "description": "Autocorrect firmware for wired Keychron keyboards using a 36KB transformer model. Fixes typos at full typing speed, leaves code and commands alone, keeps VIA and Keychron Launcher working, and runs offline on Mac, Windows, Linux, and iPad.",
+  "body": "Autocorrect firmware for wired Keychron keyboards using a 36KB transformer model. Fixes typos at full typing speed, leaves code and commands alone, keeps VIA and Keychron Launcher working, and runs offline on Mac, Windows, Linux, and iPad."
  },
  {
   "title": "ShopSense AI",

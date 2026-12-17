@@ -176,6 +176,7 @@
         <span class="section-label">Message</span>
         <h2>Send a short note</h2>
         <form id="contactForm" class="contact-form" action="https://formsubmit.co/utkarshsinghinbox@gmail.com" method="POST">
+          <input type="hidden" name="_url" value="https://utkarshakumar.github.io/contact.html">
           <input type="hidden" name="_subject" value="Website contact: product role enquiry">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -283,6 +284,13 @@
       if (!form) return;
       var started = document.getElementById('formStartedAt');
       var status = document.getElementById('formStatus');
+      var sendBtn = document.getElementById('sendBtn');
+      var sendLabel = sendBtn ? sendBtn.textContent : 'Send message';
+      function resetSendButton() {
+        if (!sendBtn) return;
+        sendBtn.disabled = false;
+        sendBtn.textContent = sendLabel;
+      }
       if (started && !started.value) started.value = String(Date.now());
       try {
         var sent = new URLSearchParams(window.location.search).get('sent');
@@ -291,6 +299,7 @@
           status.textContent = 'Thanks. Your message was sent. I will reply by email.';
         }
       } catch (e) {}
+      window.addEventListener('pageshow', resetSendButton);
       form.addEventListener('submit', function (e) {
         var honey = form.elements['_honey'];
         if (honey && honey.value) { e.preventDefault(); return; }
@@ -307,6 +316,14 @@
           }
           var elapsedField = document.getElementById('formElapsedMs');
           if (elapsedField) elapsedField.value = String(elapsed);
+        }
+        if (sendBtn) {
+          sendBtn.disabled = true;
+          sendBtn.textContent = 'Sending...';
+        }
+        if (status) {
+          status.className = 'form-status';
+          status.textContent = 'Sending your message. This can take up to a minute.';
         }
       });
     })();

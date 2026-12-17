@@ -21,7 +21,7 @@ The hourly `writing_sync.yml` workflow updates writing pages. Individual import 
 
 ## Contact form and scheduler
 
-`contact.html` posts directly to `https://formsubmit.co/utkarshsinghinbox@gmail.com` with no secret in the repo. Spam protection is a hidden `_honey` field, a client-side timestamp trap (minimum 1.5 seconds), a FormSubmit `_blacklist` phrase filter, and `_captcha` set to false. FormSubmit does not offer per-form rate limits on this endpoint, so submissions are reviewed after delivery. The first real submission triggers a one-time activation email to `utkarshsinghinbox@gmail.com`; until it is confirmed, FormSubmit will not deliver submissions.
+`contact.html` posts directly to `https://formsubmit.co/utkarshsinghinbox@gmail.com` with no secret in the repo. Spam protection is a hidden `_honey` field, a client-side timestamp trap (minimum 1.5 seconds), a FormSubmit `_blacklist` phrase filter, and `_captcha` set to false. FormSubmit does not offer per-form rate limits on this endpoint, so submissions are reviewed after delivery. The form is active as of 17 December 2026. A hidden `_url` field records the exact page URL, and the submit button shows a sending state because FormSubmit can take about 60 seconds to redirect back to `contact.html?sent=1`.
 
 The scheduler embeds the live Cal.com event at `https://cal.com/utkarsha-kumar-iwyf1e/30min`. The event is configured for 30 minutes and the page labels the intro call as 20 minutes, with a note explaining the difference.
 

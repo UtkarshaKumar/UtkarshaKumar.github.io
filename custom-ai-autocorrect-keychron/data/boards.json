@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15",
+  "generated_at": "2026-12-18",
   "supported_count": 22,
   "verified_count": 1,
   "beta_count": 21,
@@ -16,7 +16,7 @@
       "status_label": "Tested on hardware",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_q1v2_ansi_encoder-autocorrect.bin",
       "stock_file": "keychron_q1v2_ansi_encoder-stock-original.bin"
@@ -31,7 +31,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_q1v2_ansi-autocorrect.bin",
       "stock_file": "keychron_q1v2_ansi-stock-original.bin"
@@ -46,7 +46,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_q1v2_iso_encoder-autocorrect.bin",
       "stock_file": "keychron_q1v2_iso_encoder-stock-original.bin"
@@ -61,7 +61,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_q2_ansi_encoder-autocorrect.bin",
       "stock_file": "keychron_q2_ansi_encoder-stock-original.bin"
@@ -76,7 +76,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_q2_ansi-autocorrect.bin",
       "stock_file": "keychron_q2_ansi-stock-original.bin"
@@ -91,7 +91,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_q3_ansi_encoder-autocorrect.bin",
       "stock_file": "keychron_q3_ansi_encoder-stock-original.bin"
@@ -106,7 +106,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_q3_ansi-autocorrect.bin",
       "stock_file": "keychron_q3_ansi-stock-original.bin"
@@ -121,7 +121,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_q5_ansi_encoder-autocorrect.bin",
       "stock_file": "keychron_q5_ansi_encoder-stock-original.bin"
@@ -136,7 +136,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_q6_ansi_encoder-autocorrect.bin",
       "stock_file": "keychron_q6_ansi_encoder-stock-original.bin"
@@ -151,7 +151,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc (top-left key), plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the left Spacebar keycap, unplug USB, hold the small round Reset button on the PCB, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_q8_ansi_encoder-autocorrect.bin",
       "stock_file": "keychron_q8_ansi_encoder-stock-original.bin"
@@ -166,7 +166,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_v1_ansi_encoder-autocorrect.bin",
       "stock_file": "keychron_v1_ansi_encoder-stock-original.bin"
@@ -181,7 +181,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_v1_ansi-autocorrect.bin",
       "stock_file": "keychron_v1_ansi-stock-original.bin"
@@ -196,7 +196,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_v1_iso_encoder-autocorrect.bin",
       "stock_file": "keychron_v1_iso_encoder-stock-original.bin"
@@ -211,7 +211,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_v2_ansi_encoder-autocorrect.bin",
       "stock_file": "keychron_v2_ansi_encoder-stock-original.bin"
@@ -226,7 +226,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_v3_ansi_encoder-autocorrect.bin",
       "stock_file": "keychron_v3_ansi_encoder-stock-original.bin"
@@ -241,7 +241,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_v4_ansi-autocorrect.bin",
       "stock_file": "keychron_v4_ansi-stock-original.bin"
@@ -256,7 +256,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_v5_ansi_encoder-autocorrect.bin",
       "stock_file": "keychron_v5_ansi_encoder-stock-original.bin"
@@ -271,7 +271,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_v6_ansi_encoder-autocorrect.bin",
       "stock_file": "keychron_v6_ansi_encoder-stock-original.bin"
@@ -286,7 +286,7 @@
       "status_label": "Beta",
       "bootloader_primary": "Unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
-      "flash_max_bytes": 126976,
+      "flash_max_bytes": 122880,
       "expected_first_sector": 2048,
       "autocorrect_file": "keychron_c1_pro_ansi_rgb-autocorrect.bin",
       "stock_file": "keychron_c1_pro_ansi_rgb-stock-original.bin"

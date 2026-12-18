@@ -1,9 +1,9 @@
 {
   "generated_at": "2026-12-18",
-  "supported_count": 22,
+  "supported_count": 25,
   "verified_count": 1,
-  "beta_count": 21,
-  "wireless_note": "Wireless Keychron Pro and Max models (such as Q1 Pro, Q1 Max, V1 Max, and K2 Pro) are not supported yet.",
+  "beta_count": 24,
+  "wireless_note": "Keychron Pro and Max wireless models (such as Q1 Pro, Q1 Max, V1 Max, and K2 Pro) are not supported yet. Keychron K2 HE V1 ANSI, ISO, and JIS are in beta; K2 HE V2 and K3 HE are not supported.",
   "launcher_note": "Keychron Launcher and VIA keep working for keymaps, macros, and lighting. The stock Launcher Debounce panel is not included in this firmware.",
   "supported": [
     {
@@ -335,6 +335,51 @@
       "expected_first_sector": 16384,
       "autocorrect_file": "keychron_c3_pro_ansi_rgb-autocorrect.bin",
       "stock_file": "keychron_c3_pro_ansi_rgb-stock-original.bin"
+    },
+    {
+      "series": "K2 HE",
+      "status": "beta",
+      "status_label": "Beta",
+      "bootloader_primary": "Switch the keyboard mode toggle to Cable, unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
+      "bootloader_fallback": "Switch the keyboard mode toggle to Cable, remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
+      "flash_max_bytes": 245760,
+      "expected_first_sector": 16384,
+      "slug": "keychron_k2_he_ansi",
+      "name": "Keychron K2 HE V1 ANSI",
+      "vid": "0x3434",
+      "pid": "0x0E20",
+      "autocorrect_file": "keychron_k2_he_ansi-autocorrect.bin",
+      "stock_file": "keychron_k2_he_ansi-stock-original.bin"
+    },
+    {
+      "series": "K2 HE",
+      "status": "beta",
+      "status_label": "Beta",
+      "bootloader_primary": "Switch the keyboard mode toggle to Cable, unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
+      "bootloader_fallback": "Switch the keyboard mode toggle to Cable, remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
+      "flash_max_bytes": 245760,
+      "expected_first_sector": 16384,
+      "slug": "keychron_k2_he_iso",
+      "name": "Keychron K2 HE V1 ISO",
+      "vid": "0x3434",
+      "pid": "0x0E21",
+      "autocorrect_file": "keychron_k2_he_iso-autocorrect.bin",
+      "stock_file": "keychron_k2_he_iso-stock-original.bin"
+    },
+    {
+      "series": "K2 HE",
+      "status": "beta",
+      "status_label": "Beta",
+      "bootloader_primary": "Switch the keyboard mode toggle to Cable, unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
+      "bootloader_fallback": "Switch the keyboard mode toggle to Cable, remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
+      "flash_max_bytes": 245760,
+      "expected_first_sector": 16384,
+      "slug": "keychron_k2_he_jis",
+      "name": "Keychron K2 HE V1 JIS",
+      "vid": "0x3434",
+      "pid": "0x0E22",
+      "autocorrect_file": "keychron_k2_he_jis-autocorrect.bin",
+      "stock_file": "keychron_k2_he_jis-stock-original.bin"
     }
   ],
   "unsupported": [
@@ -393,6 +438,22 @@
       "pid": "0x0131",
       "status": "unsupported",
       "reason": "Numpad only (no letter keys for typing autocorrect)."
+    },
+    {
+      "slug": "keychron_k2_he_v2",
+      "name": "Keychron K2 HE V2",
+      "vid": null,
+      "pid": null,
+      "status": "unsupported",
+      "reason": "Not supported yet. K2 HE V2 uses a different PCB; only K2 HE V1 ANSI, ISO, and JIS are in beta."
+    },
+    {
+      "slug": "keychron_k3_he",
+      "name": "Keychron K3 HE",
+      "vid": null,
+      "pid": null,
+      "status": "unsupported",
+      "reason": "Not supported yet. Keychron has not published K3 HE firmware source."
     }
   ]
 }

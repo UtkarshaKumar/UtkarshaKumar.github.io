@@ -60,7 +60,7 @@
     }
 
     if (countBadgeEl) {
-      countBadgeEl.textContent = data.supported_count + " wired Keychron boards (" + data.verified_count + " tested on hardware, " + data.beta_count + " in beta)";
+      countBadgeEl.textContent = data.supported_count + " Keychron boards (" + data.verified_count + " tested on hardware, " + data.beta_count + " in beta, including K2 HE V1)";
     }
 
     var allBoards = [];

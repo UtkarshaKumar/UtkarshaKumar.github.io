@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Custom AI Autocorrect for Keychron</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23E1242B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='800' fill='%23fff'%3EAI%3C/text%3E%3C/svg%3E">
-  <meta name="description" content="Autocorrect firmware for wired Keychron keyboards using a 36KB transformer model. Fixes typos at full typing speed, leaves code alone, and keeps VIA and Keychron Launcher working.">
+  <meta name="description" content="Autocorrect firmware for wired Keychron keyboards using a compact on-device weighted-edit decoder. Fixes typos at full typing speed, leaves code alone, and keeps VIA and Keychron Launcher working.">
   <meta name="theme-color" content="#F3F6FB">
   <link rel="preload" href="../fonts/bricolage-grotesque/BricolageGrotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/instrument-sans/InstrumentSans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,9 +33,9 @@
       <!-- Hero -->
       <section class="hero" style="border-top:none;">
         <div class="eyebrow">Wired Keychron keyboards</div>
-        <h1>AI autocorrect inside your wired Keychron.</h1>
+        <h1>Autocorrect inside your wired Keychron.</h1>
         <p class="hero-lead">
-          Fixes typos as you type at full speed, right on the keyboard using a 36KB transformer model. No app, no cloud, no driver, and completely offline. Works on Mac, Windows, Linux, and iPad while keeping VIA and Keychron Launcher working.
+          Fixes typos as you type at full speed, right on the keyboard using a compact v18 weighted-edit decoder. No app, no cloud, no driver, and completely offline. Works on Mac, Windows, Linux, and iPad while keeping VIA and Keychron Launcher working.
         </p>
         <p class="section-sub" style="margin-top:10px;">
           I use this firmware on my own Keychron as my primary keyboard every day: it works better than any other keyboard I own and keeps fixing new slips for me as I hit them.
@@ -51,7 +51,7 @@
       <section id="try-it">
         <h2 class="section-title">Preview the typing feel right here</h2>
         <p class="section-sub">
-          Scripted browser preview of how the keyboard responds as you type. Click a preset or type sample typos (like <code>teh</code>, <code>recieve</code>, <code>seperate</code>, or <code>visully</code>), then tap <kbd>Backspace</kbd> once immediately after a fix to undo it.
+          Scripted browser preview of how the keyboard responds as you type. Click a preset or type sample typos (like <code>teh</code>, <code>recieve</code>, <code>suiddently</code>, or <code>visully</code>), then tap <kbd>Backspace</kbd> once immediately after a fix to undo it.
         </p>
 
         <div class="try-box-card">
@@ -61,8 +61,8 @@
           </div>
 
           <div class="preset-row" aria-label="One-click typing examples">
-            <button type="button" class="preset-btn" data-preset="teh quick brwon fox visully ">1. Fast typos (then tap Backspace)</button>
-            <button type="button" class="preset-btn" data-preset="dropped form the ">2. Context fix (then tap Backspace)</button>
+            <button type="button" class="preset-btn" data-preset="teh quick brwon fox visully suiddently ">1. Fast typos (then tap Backspace)</button>
+            <button type="button" class="preset-btn" data-preset="different form the ">2. Context fix (then tap Backspace)</button>
             <button type="button" class="preset-btn" data-preset="git commit -m fix_user_id && kubectl get pods ">3. Code &amp; commands untouched</button>
           </div>
 
@@ -74,7 +74,7 @@
             autocomplete="off"
             autocorrect="off"
             autocapitalize="off"
-            placeholder="Click a preset above or type: recieve seperate definately "
+            placeholder="Click a preset above or type: recieve suiddently visully "
           ></textarea>
 
           <div class="try-status" id="try-it-status" aria-live="polite"></div>
@@ -127,11 +127,11 @@
         <div class="benefit-grid">
           <div class="benefit-item">
             <h3>Fixes typos at full speed</h3>
-            <p>Catches messy swaps like <code>recieve</code> and <code>seperate</code>, dropped letters like <code>visully</code>, and real-word context slips like <code>dropped form the</code> as you keep typing.</p>
+            <p>Catches messy swaps like <code>recieve</code>, dropped letters like <code>visully</code>, double-letter slips like <code>suiddently</code>, and context mistakes like <code>different form the</code> as you keep typing. Corrections land synchronously when you press Space, with no ghost text or Tab modes.</p>
           </div>
           <div class="benefit-item">
             <h3>Leaves code, commands, and names alone</h3>
-            <p>Identifiers like <code>git_branch</code>, terminal commands like <code>mkdir</code> and <code>kubectl</code>, proper names, and multilingual words stay exactly as typed.</p>
+            <p>Identifiers like <code>git_branch</code> and <code>user_id</code>, terminal commands like <code>mkdir</code> and <code>kubectl</code>, and mixed-case names stay as typed.</p>
           </div>
           <div class="benefit-item">
             <h3>One-tap Backspace undo</h3>
@@ -139,7 +139,7 @@
           </div>
           <div class="benefit-item">
             <h3>Learns your repeated corrections</h3>
-            <p>Fix the same word the same way twice with Backspace or Option+Backspace, and from then on typing that typo fixes itself, even after you unplug the keyboard. A learned word also fixes close near misses and common endings, and common contractions like <code>lets</code> and <code>dont</code> fix themselves too.</p>
+            <p>Fix the same word the same way twice with Backspace or Option+Backspace, and from then on typing that typo fixes itself, even after you unplug the keyboard. A learned word also fixes close near misses of that word. Learned corrections stay saved on every supported board, including K2 HE V1.</p>
           </div>
           <div class="benefit-item">
             <h3>Follows your keyboard everywhere</h3>
@@ -147,7 +147,7 @@
           </div>
           <div class="benefit-item">
             <h3>Completely offline</h3>
-            <p>Nothing leaves your desk. A 36KB transformer model runs on the keyboard, so it works without accounts, background software, or an internet connection.</p>
+            <p>Nothing leaves your desk. The compact v18 decoder and word list run on the keyboard, so it works without accounts, background software, or an internet connection.</p>
           </div>
           <div class="benefit-item">
             <h3>Keeps VIA and Keychron Launcher</h3>
@@ -193,7 +193,7 @@
                 <td><strong>Custom AI Autocorrect for Keychron</strong></td>
                 <td>Fixes everyday slips and context mistakes at full typing speed</td>
                 <td>Works on Mac, Windows, Linux, and iPad offline</td>
-                <td>Leaves code, commands, names, and multilingual words untouched</td>
+                <td>Leaves code identifiers, commands, and mixed-case names untouched</td>
                 <td>Browser install in Chrome/Edge, 1-tap Backspace undo, bundled stock restore</td>
               </tr>
             </tbody>
@@ -206,7 +206,7 @@
       <section id="check-board">
         <h2 class="section-title">Check your Keychron before paying</h2>
         <p class="section-sub">
-          Supports <strong id="supported-count-text">25 Keychron boards (1 tested on hardware, 24 in beta, including K2 HE V1)</strong>. Check your exact model first so nobody pays for an unsupported board.
+          Supports <strong id="supported-count-text">25 Keychron boards (2 tested on hardware, 23 in beta, including K2 HE V1)</strong>. Check your exact model first so nobody pays for an unsupported board.
         </p>
 
         <div class="card">

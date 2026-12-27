@@ -19,8 +19,13 @@
     "visully": "visually",
     "recieve": "receive",
     "recieved": "received",
-    "seperate": "separate",
-    "definately": "definitely",
+    "suiddently": "suddenly",
+    "sposting": "posting",
+    "biug": "big",
+    "arelady": "already",
+    "grammaticaly": "grammatically",
+    "famours": "famous",
+    "ahndicapped": "handicapped",
     "occured": "occurred",
     "becuase": "because",
     "beacuse": "because",
@@ -97,10 +102,7 @@
   };
 
   var BIGRAM_RIGHT_CONTEXT = [
-    { prev: "dropped", wrong: "form", next: "the", right: "from" },
-    { prev: "sent", wrong: "form", next: "the", right: "from" },
-    { prev: "came", wrong: "form", next: "the", right: "from" },
-    { prev: "back", wrong: "form", next: "the", right: "from" },
+    { prev: "different", wrong: "form", next: "the", right: "from" },
     { prev: "industry", wrong: "sand", next: "i", right: "and" },
     { prev: "you", wrong: "sand", next: "i", right: "and" },
     { prev: "me", wrong: "sand", next: "you", right: "and" },
@@ -163,7 +165,7 @@
 
     var lastFix = null;
     var defaultHint = options.defaultHint ||
-      "Click a preset above or type a sample typo (teh, brwon, visully, recieve, seperate), then tap Backspace right after a fix to undo.";
+      "Click a preset above or type a sample typo (teh, brwon, visully, recieve, suiddently), then tap Backspace right after a fix to undo.";
     var onEvent = typeof options.onEvent === "function" ? options.onEvent : null;
 
     function setStatus(kind, text) {

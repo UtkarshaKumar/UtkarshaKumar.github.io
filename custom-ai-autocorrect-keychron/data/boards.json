@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-18",
+  "generated_at": "2026-12-28",
   "supported_count": 25,
-  "verified_count": 1,
-  "beta_count": 24,
+  "verified_count": 2,
+  "beta_count": 23,
   "wireless_note": "Keychron Pro and Max wireless models (such as Q1 Pro, Q1 Max, V1 Max, and K2 Pro) are not supported yet. Keychron K2 HE V1 ANSI, ISO, and JIS are in beta; K2 HE V2 and K3 HE are not supported.",
   "launcher_note": "Keychron Launcher and VIA keep working for keymaps, macros, and lighting. The stock Launcher Debounce panel is not included in this firmware.",
   "supported": [
@@ -338,8 +338,8 @@
     },
     {
       "series": "K2 HE",
-      "status": "beta",
-      "status_label": "Beta",
+      "status": "verified",
+      "status_label": "Tested on hardware",
       "bootloader_primary": "Switch the keyboard mode toggle to Cable, unplug USB, hold Esc, plug USB back in, then release Esc after 2 seconds.",
       "bootloader_fallback": "Switch the keyboard mode toggle to Cable, remove the Spacebar keycap, unplug USB, hold the small round Reset button next to the switch, plug USB back in, then release.",
       "flash_max_bytes": 245760,
@@ -455,5 +455,6 @@
       "status": "unsupported",
       "reason": "Not supported yet. Keychron has not published K3 HE firmware source."
     }
-  ]
+  ],
+  "firmware_version": "v18"
 }

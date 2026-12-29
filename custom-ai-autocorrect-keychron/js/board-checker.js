@@ -1,4 +1,4 @@
-// Pre-checkout WebHID Keychron board checker + searchable model dropdown + $8 Gumroad buy gate.
+// WebHID Keychron board checker + searchable model dropdown + free firmware download gate.
 (function () {
   "use strict";
 
@@ -159,20 +159,18 @@
       if (unlocked) {
         buyBtn.classList.remove("is-disabled");
         buyBtn.removeAttribute("aria-disabled");
-        if (hasRealGumroad) {
-          buyBtn.href = cfg.gumroadUrl;
+        if (cfg.firmwareUrl) {
+          buyBtn.href = cfg.firmwareUrl;
           buyBtn.target = "_blank";
           buyBtn.rel = "noopener noreferrer";
-          buyBtn.textContent = "Continue on Gumroad";
+          buyBtn.textContent = "Download firmware";
         } else {
-          buyBtn.href = "#gumroad-checkout";
+          buyBtn.href = "install.html";
           buyBtn.removeAttribute("target");
-          buyBtn.textContent = "Continue on Gumroad";
+          buyBtn.textContent = "Open install guide";
         }
         if (buyHintEl) {
-          buyHintEl.innerHTML = hasRealGumroad
-            ? "Confirmed for <strong>" + escapeHtml(boardName) + "</strong>. Includes both the autocorrect firmware and the official stock Keychron restore file."
-            : "Confirmed for <strong>" + escapeHtml(boardName) + "</strong>. Gumroad checkout link will be active here as soon as the listing goes live.";
+          buyHintEl.innerHTML = "Confirmed for <strong>" + escapeHtml(boardName) + "</strong>. Free download includes the autocorrect firmware and the official stock Keychron restore file. Optional contribution: <a href=\"" + (cfg.gumroadUrl || "#") + "\" target=\"_blank\" rel=\"noopener noreferrer\">Gumroad</a>.";
         }
       } else {
         buyBtn.classList.add("is-disabled");
@@ -181,7 +179,7 @@
         buyBtn.removeAttribute("target");
         buyBtn.textContent = "Check your Keychron first";
         if (buyHintEl) {
-          buyHintEl.textContent = "Checkout stays locked until your Keychron model is confirmed supported so nobody pays for an unsupported board.";
+          buyHintEl.textContent = "Download stays locked until your Keychron model is confirmed supported so nobody flashes an unsupported board.";
         }
       }
     }
@@ -214,7 +212,7 @@
         resultEl.innerHTML =
           '<p style="margin:0 0 8px;"><span class="badge badge-beta">Supported: Beta</span>' + viaTag + "</p>" +
           '<p style="margin:0 0 8px;"><strong>' + safeName + "</strong> is supported in Beta.</p>" +
-          '<p style="margin:0;font-size:0.92rem;">Prepared specifically for this model, keeps VIA and Keychron Launcher working (without the Debounce panel), and bundles the official stock Keychron restore file so you can switch back anytime. If you spot any quirk, email ' + formatEmailHtml(cfg.supportEmail) + " for a quick fix or refund.</p>";
+          '<p style="margin:0;font-size:0.92rem;">Prepared specifically for this model, keeps VIA and Keychron Launcher working (without the Debounce panel), and bundles the official stock Keychron restore file so you can switch back anytime. If you spot any quirk, email ' + formatEmailHtml(cfg.supportEmail) + " for a quick fix.</p>";
         rememberSelectedBoard(board.slug);
         setBuyUnlocked(true, board.name);
         return;
@@ -223,7 +221,7 @@
       resultEl.className = "result-box unsupported";
       resultEl.innerHTML =
         '<p style="margin:0 0 8px;"><span class="badge badge-unsupported">Not supported yet</span>' + viaTag + "</p>" +
-        '<p style="margin:0 0 8px;"><strong>' + safeName + "</strong> is not supported yet, so checkout stays locked.</p>" +
+        '<p style="margin:0 0 8px;"><strong>' + safeName + "</strong> is not supported yet, so the download stays locked.</p>" +
         '<p style="margin:0;font-size:0.92rem;">' + escapeHtml(board.reason || data.wireless_note) + " Want this Keychron model added next? Email " + formatEmailHtml(cfg.supportEmail) + " with your exact Keychron model name.</p>";
       rememberSelectedBoard("");
       setBuyUnlocked(false, "");
@@ -303,10 +301,10 @@
           selectEl.focus();
           return;
         }
-        if (!cfg.gumroadUrl || cfg.gumroadUrl.indexOf("PASTE_") === 0) {
+        if (!cfg.firmwareUrl) {
           e.preventDefault();
           if (buyHintEl) {
-            buyHintEl.textContent = "Checkout link is not live in this local preview yet. Paste your Gumroad link into js/site-config.js before publishing.";
+            buyHintEl.textContent = "Firmware download link is not set in js/site-config.js.";
           }
         }
       });

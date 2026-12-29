@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halo65 HE autocorrect: slips become words on Space</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23E1242B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='800' fill='%23fff'%3EHE%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Type a miss, press Space, watch the fix. Then flash Halo65 HE autocorrect v6 from your own Chrome, test the keyboard, and revert.">
+  <meta name="theme-color" content="#F3F6FB">
+  <link rel="preload" href="../fonts/bricolage-grotesque/BricolageGrotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/instrument-sans/InstrumentSans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=20261230e">
+  <style>
+    .hero { padding: 2.1rem 0 1.6rem; }
+    .hero h1 { max-width: 18ch; }
+    .hero-try { margin-top: 1.15rem; }
+    .hero-hint { margin: 0 0 0.7rem; color: var(--ink); font-weight: 700; }
+    .hero-try .try-status span:not(.try-pill) { display: none; }
+    .nav-links a.nav-cta { background: var(--green); }
+    .nav-links a.nav-text { color: var(--ink-soft); }
+    @media (max-width: 700px) {
+      .hero { padding: 1.4rem 0 1.2rem; }
+      .hero h1 { font-size: clamp(1.85rem, 1.4rem + 5vw, 2.5rem); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-cap" aria-hidden="true">HE</span>
+        <span>Halo65 HE autocorrect</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#try-it" class="nav-cta">Try it</a>
+        <a href="install.html">Install</a>
+        <a href="#what">What this is</a>
+        <a href="#source">Firmware</a>
+        <a href="../contact.html" class="nav-text">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" id="try-it" style="border-top:none;">
+        <div class="eyebrow">NuPhy Halo65 HE</div>
+        <h1>Halo65 HE autocorrect: slips become words on Space.</h1>
+        <p class="hero-lead">
+          Type a miss, press Space, watch the fix. Backspace undoes it. This preview does not touch your keyboard. To flash v6, use the install page on your own computer.
+        </p>
+        <p class="section-sub" style="margin-top:10px;">
+          Firmware is free. Contribute on <a href="https://utkarshsingh87.gumroad.com/l/nuphy-halo65-he-autocorrect">Gumroad</a> only if the work is useful.
+        </p>
+
+        <div class="try-box-card hero-try">
+          <div class="try-top">
+            <span class="try-title">Try it now</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="try-clear-btn">Clear</button>
+          </div>
+          <p class="hero-hint">Press Space. <code>teh</code> becomes <code>the</code>.</p>
+
+          <div class="preset-row" aria-label="One-click typing examples">
+            <button type="button" class="preset-btn" data-preset="teh ">1. teh</button>
+            <button type="button" class="preset-btn" data-preset="teh quick brwon fox ">2. Fast typos</button>
+            <button type="button" class="preset-btn" data-preset="we remain lsot ">3. Letter swap</button>
+            <button type="button" class="preset-btn" data-preset="please recieve this ">4. Missing letter</button>
+          </div>
+
+          <label for="try-it-input" class="hidden">Interactive typing preview</label>
+          <textarea
+            id="try-it-input"
+            class="try-input"
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            placeholder="Type teh, then press Space"
+          >teh</textarea>
+
+          <div class="try-status" id="try-it-status" aria-live="polite"></div>
+        </div>
+        <div class="hero-actions" style="margin-top:1.1rem;">
+          <a class="btn btn-primary" href="install.html">Install v6 on your Halo65 HE</a>
+          <a class="btn btn-secondary" href="https://utkarshsingh87.gumroad.com/l/nuphy-halo65-he-autocorrect">Optional Gumroad contribution</a>
+        </div>
+      </section>
+
+      <section id="what">
+        <h2 class="section-title">What this page is for</h2>
+        <div class="benefit-grid">
+          <div class="benefit-item">
+            <h3>A try-it preview</h3>
+            <p>The box above is a scripted browser preview of the typing feel. It is the thing to try. It does not talk to a Halo65 HE.</p>
+          </div>
+          <div class="benefit-item">
+            <h3>Fixes land on Space</h3>
+            <p>The preview corrects a finished word when you press Space, matching the keyboard behavior this project was built for.</p>
+          </div>
+          <div class="benefit-item">
+            <h3>One-tap undo</h3>
+            <p>If a fix is wrong, tap Backspace once and the original word comes back.</p>
+          </div>
+          <div class="benefit-item">
+            <h3>Code stays as typed</h3>
+            <p>Identifiers and commands in the preview stay unchanged, the same rule used on the Keychron product page.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="source">
+        <h2 class="section-title">Install on your keyboard</h2>
+        <p class="section-sub">
+          v6 is the current engine. The install page flashes that image from Chrome or Edge, lets you type a test, and reverts to stock. It talks to the Halo65 HE plugged into your computer.
+        </p>
+        <div class="note-banner">
+          Independent project, not affiliated with or endorsed by NuPhy. Current image SHA-256 starts with <code>1246a968</code>.
+        </div>
+        <div class="hero-actions" style="margin-top:1.2rem;">
+          <a class="btn btn-primary" href="install.html">Open install, test, and revert</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        Independent project, not affiliated with or endorsed by NuPhy.
+      </div>
+      <div>
+        <a href="../contact.html">Contact Utkarsh</a>
+        &middot; <a href="../projects.html">Projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/try-it.js"></script>
+  <script>
+    (function () {
+      var tryInput = document.getElementById("try-it-input");
+      var tryStatus = document.getElementById("try-it-status");
+      var clearBtn = document.getElementById("try-clear-btn");
+      var demo = window.TryItDemo ? window.TryItDemo.attach(tryInput, tryStatus, {
+        defaultHint: "Press Space. teh becomes the. Backspace undoes a fix."
+      }) : null;
+      if (demo) {
+        document.querySelectorAll("[data-preset]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            demo.typePreset(btn.getAttribute("data-preset"));
+          });
+        });
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function () { demo.clear(); });
+        }
+        tryInput.focus();
+        var end = tryInput.value.length;
+        tryInput.setSelectionRange(end, end);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -75,7 +75,6 @@ Education: Bachelor of Engineering, Information Technology, Chhattisgarh Swami V
 Personal projects on GitHub and product pages on this site.
 
 <!-- PROJECT_LIST_START -->
-- [NuPhy Halo65 HE autocorrect](https://utkarshakumar.github.io/nuphy-halo65-he-autocorrect/): On-keyboard autocorrect for Halo65 HE. Typing preview, plus a browser install page that flashes v6, tests, and reverts on the visitor's computer.
 - [Custom AI Autocorrect for Keychron](https://utkarshakumar.github.io/custom-ai-autocorrect-keychron/): Free, open source autocorrect firmware for wired Keychron keyboards. A compact v18 weighted-edit decoder fixes typos at full typing speed, leaves code and commands alone, keeps VIA and Keychron Launcher working, and runs offline on Mac, Windows, Linux, and iPad.
 - [ShopSense AI](https://github.com/UtkarshaKumar/shopsense-ai): A shopping assistant demo. An agent searches an electronics catalogue and answers with products, comparisons, or bundles.
 - [B2B Commerce SEO Lab](https://github.com/UtkarshaKumar/b2b-commerce-seo-best-practices): A working B2B store with 360 products in English and French that shows SEO for category and product pages.

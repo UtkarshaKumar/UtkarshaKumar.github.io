@@ -24,7 +24,7 @@
 
   var MOTION_COPY = {
     full: { name: 'Full', note: 'Drifting field, eased pointer, animated pages' },
-    calm: { name: 'Calm', note: 'Slow drift, direct pointer, quick fades' },
+    calm: { name: 'Calm', note: 'Steady field, direct pointer, quick fades' },
     still: { name: 'Still', note: 'Frozen field, instant changes' }
   };
 
@@ -60,6 +60,7 @@
   var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function formatHour(v) { return v.toFixed(2).replace(/\.?0+$/, '') || '0'; }
 
   function bengaluruNow() {
     try {
@@ -103,9 +104,11 @@
     lightHour: 12
   };
 
-  var storedMotion = read(STORE.motion);
-  if (storedMotion && MOTIONS.indexOf(storedMotion) !== -1) state.motion = storedMotion;
-  if (params.get('motion') && MOTIONS.indexOf(params.get('motion')) !== -1) state.motion = params.get('motion');
+  if (!reduced) {
+    var storedMotion = read(STORE.motion);
+    if (storedMotion && MOTIONS.indexOf(storedMotion) !== -1) state.motion = storedMotion;
+    if (params.get('motion') && MOTIONS.indexOf(params.get('motion')) !== -1) state.motion = params.get('motion');
+  }
 
   var autoStored = read(STORE.lightAuto);
   if (autoStored === 'false') {
@@ -145,7 +148,7 @@
       dial.style.setProperty('--light-pos', pos.toFixed(2) + '%');
       var track = dial.querySelector('.ws-dial-track');
       if (track) {
-        track.setAttribute('aria-valuenow', currentHour.toFixed(1));
+        track.setAttribute('aria-valuenow', formatHour(currentHour));
         track.setAttribute('aria-valuetext', cap(name) + ' light, ' + timeText(currentHour) + (auto ? ', auto from Bengaluru time' : ''));
       }
       var readout = dial.querySelector('[data-ws-light-name]');
@@ -154,7 +157,9 @@
       if (autoBtn) autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
     });
     document.querySelectorAll('[data-motion-set]').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-motion-set') === state.motion ? 'true' : 'false');
+      var active = btn.getAttribute('data-motion-set') === state.motion;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.disabled = reduced && !active;
     });
     var copy = MOTION_COPY[state.motion] || MOTION_COPY.full;
     document.querySelectorAll('[data-ws-motion-name]').forEach(function (el) { el.textContent = copy.name; });
@@ -162,7 +167,7 @@
 
     save(STORE.motion, state.motion);
     save(STORE.lightAuto, auto ? 'true' : 'false');
-    save(STORE.lightHour, currentHour.toFixed(2));
+    save(STORE.lightHour, formatHour(currentHour));
     save(STORE.lightName, name);
     writeUrl();
     if (window.WorldField) window.WorldField.sync();
@@ -171,7 +176,7 @@
   function writeUrl() {
     var q = new URLSearchParams(window.location.search);
     if (state.lightAuto) q.delete('light');
-    else q.set('light', state.lightHour.toFixed(1));
+    else q.set('light', formatHour(state.lightHour));
     if (state.motion === (reduced ? 'still' : 'full')) q.delete('motion');
     else q.set('motion', state.motion);
     var query = q.toString();
@@ -181,6 +186,7 @@
 
   function setMotion(m) {
     if (MOTIONS.indexOf(m) === -1) return;
+    if (reduced && m !== 'still') return;
     state.motion = m;
     apply();
   }
@@ -264,16 +270,7 @@
     if (state.lightAuto) apply();
   }
   updateClock();
-  window.setInterval(function () {
-    var now = bengaluruNow();
-    var text = (now.hh < 10 ? '0' : '') + now.hh + ':' + (now.mm < 10 ? '0' : '') + now.mm;
-    document.querySelectorAll('#ws-clock').forEach(function (el) { el.textContent = text + ' IST'; });
-    if (state.lightAuto) {
-      var prevName = html.getAttribute('data-light');
-      var n = lightName(now.hour);
-      if (n !== prevName) apply();
-    }
-  }, 20000);
+  window.setInterval(updateClock, 20000);
 
   // ----- active rail link -----
   (function markRail() {
@@ -354,20 +351,23 @@
       if (!ctx) return;
       var motion = html.getAttribute('data-motion') || 'full';
       var light = html.getAttribute('data-light') || 'day';
-      var time = motion === 'still' ? 0 : (now - t0) / 1000;
+      var time = motion === 'full' ? (now - t0) / 1000 : 0;
       var amp = light === 'night' ? 0.72 : light === 'dusk' ? 1.12 : light === 'dawn' ? 0.92 : 1;
-      var drift = motion === 'still' ? 0 : time * (motion === 'calm' ? 0.006 : 0.028);
+      var drift = motion === 'full' ? time * 0.028 : 0;
 
       if (motion === 'full') {
         pointer.x += (pointer.tx - pointer.x) * 0.035;
         pointer.y += (pointer.ty - pointer.y) * 0.035;
       } else if (motion === 'calm') {
-        pointer.x += (pointer.tx - pointer.x) * 0.16;
-        pointer.y += (pointer.ty - pointer.y) * 0.16;
+        pointer.x = pointer.tx;
+        pointer.y = pointer.ty;
+      } else {
+        pointer.x = 0;
+        pointer.y = 0;
       }
 
       ctx.clearRect(0, 0, w, h);
-      var scrollShift = motion === 'still' ? 0 : clamp(window.scrollY * 0.06, 0, 120);
+      var scrollShift = motion === 'full' ? clamp(window.scrollY * 0.06, 0, 120) : 0;
       var rows = Math.max(15, Math.round(h / 42));
       var step = w > 900 ? 9 : 12;
       ctx.lineWidth = 0.8;
@@ -407,7 +407,7 @@
         last = now;
         draw(now);
       }
-      if ((html.getAttribute('data-motion') || 'full') !== 'still' && !document.hidden) {
+      if ((html.getAttribute('data-motion') || 'full') === 'full' && !document.hidden) {
         raf = window.requestAnimationFrame(loop);
       } else {
         raf = null;
@@ -416,7 +416,7 @@
 
     function start() {
       if (raf) return;
-      if ((html.getAttribute('data-motion') || 'full') === 'still' || document.hidden) return;
+      if ((html.getAttribute('data-motion') || 'full') !== 'full' || document.hidden) return;
       raf = window.requestAnimationFrame(loop);
     }
 

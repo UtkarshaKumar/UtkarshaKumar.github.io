@@ -471,7 +471,8 @@ body.ws .section-desc {
   animation: ws-sample-drift 1.6s linear infinite;
 }
 @keyframes ws-sample-drift { to { background-position: 26px 0; } }
-html[data-motion="calm"] .ws-motion-sample { animation-duration: 6.4s; }
+@keyframes ws-sample-pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+html[data-motion="calm"] .ws-motion-sample { animation: ws-sample-pulse 3.2s ease-in-out infinite; }
 html[data-motion="still"] .ws-motion-sample { animation: none; }
 .ws-motion-note { margin: 0; font-size: 0.63rem; line-height: 1.5; color: var(--ink-faint); }
 .ws-motion-readout--mobile {
@@ -537,6 +538,7 @@ body.ws button.nav-btn:hover { color: var(--ink); background: var(--paper-2); }
   transition: color var(--ws-fast) ease, background-color var(--ws-fast) ease;
 }
 .ws-contract button:hover { color: var(--ink); }
+.ws-contract button:disabled, .ws-mobile-motion button:disabled { opacity: 0.42; cursor: not-allowed; }
 .ws-contract button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
@@ -1185,7 +1187,7 @@ body.ws .fact-card, body.ws .proof-card {
 body.ws .fact-card.wide { border-top-color: var(--line); }
 body.ws .fact-label {
   background: none !important;
-  color: var(--ink-soft);
+  color: var(--ink-soft) !important;
   padding: 0;
   border-radius: 0;
   transform: none;

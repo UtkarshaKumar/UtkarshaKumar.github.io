@@ -78,11 +78,11 @@
   <title>I built a tool that writes action items from my meetings so I don&#x27;t have to, Utkarsha Kumar</title>
 
   <meta name="color-scheme" content="light dark">
-  <script>(function(){var d=document.documentElement,t,l,m;try{t=localStorage.getItem('theme');l=localStorage.getItem('ws-light');m=localStorage.getItem('ws-motion')}catch(e){}if(t==='dark')d.classList.add('dark');if(l)d.setAttribute('data-light',l);if(m)d.setAttribute('data-motion',m);d.classList.add('js')})();</script>
+  <script>(function(){var d=document.documentElement,t,l,m;try{t=localStorage.getItem('theme');l=localStorage.getItem('ws-light');m=localStorage.getItem('ws-motion')}catch(e){}if(t==='dark')d.classList.add('dark');if(l)d.setAttribute('data-light',l);var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(r)d.setAttribute('data-motion','still');else if(m)d.setAttribute('data-motion',m);d.classList.add('js')})();</script>
   <link rel="preload" href="../fonts/bricolage-grotesque/BricolageGrotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/instrument-sans/InstrumentSans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/styles.css?v=20261217">
-  <link rel="stylesheet" href="../assets/world-state.css?v=20270103">
+  <link rel="stylesheet" href="../assets/world-state.css?v=20270104">
 </head>
 
 <body class="ws" data-template="article">
@@ -303,7 +303,7 @@ bash install.sh</code></pre><p>The installer walks you through everything in abo
       });
     }
   </script>
-  <script src="../assets/world-state.js?v=20270101" defer></script>
+  <script src="../assets/world-state.js?v=20270104" defer></script>
   <script src="../assets/search.js" defer></script>
 </body>
 </html>

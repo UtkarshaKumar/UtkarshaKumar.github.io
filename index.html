@@ -89,7 +89,7 @@
   <link rel="preload" href="fonts/bricolage-grotesque/BricolageGrotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-sans/InstrumentSans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css?v=20270106">
-  <link rel="stylesheet" href="assets/world-state.css?v=20270106">
+  <link rel="stylesheet" href="assets/world-state.css?v=20270107">
 </head>
 
 <body class="ws" data-template="home">
@@ -215,6 +215,40 @@
         </div>
         <p class="hero-trust">Deloitte Digital &middot; Tata Consultancy Services &middot; iGate, later Capgemini</p>
       </div>
+      <aside class="ws-companion" aria-label="Field companion">
+        <div class="ws-companion-card">
+          <figure class="ws-char">
+            <div class="ws-char-avatar">
+              <picture>
+                <source type="image/webp" srcset="assets/profile-360.webp 360w, assets/profile-720.webp 720w" sizes="112px">
+                <img src="assets/profile-360.jpg" srcset="assets/profile-360.jpg 360w, assets/profile-720.jpg 720w" sizes="112px" alt="Portrait of Utkarsha Kumar" class="ws-char-img" width="112" height="112" loading="eager" decoding="async">
+              </picture>
+              <span class="ws-char-live" aria-hidden="true"></span>
+            </div>
+            <figcaption class="ws-char-id">
+              <span class="ws-char-name">Utkarsha Kumar</span>
+              <span class="ws-char-role">Senior PM, B2B Commerce</span>
+              <span class="ws-char-place">Bengaluru, <span data-ws-char-clock>--:-- IST</span></span>
+            </figcaption>
+          </figure>
+          <div class="ws-char-bubble">
+            <div class="ws-char-bubble-top">
+              <span class="ws-char-tag">Field note</span>
+              <span class="ws-char-count" data-ws-char-count aria-hidden="true">01 / 03</span>
+            </div>
+            <p class="ws-char-line">
+              <span class="ws-char-text" data-ws-char-text aria-hidden="true"></span><span class="ws-char-caret" aria-hidden="true"></span>
+              <span class="ws-char-sr" data-ws-char-sr>Reading how businesses buy online: the B2B buying stack, step by step.</span>
+            </p>
+            <div class="ws-char-meter" aria-hidden="true"><span data-ws-char-meter></span></div>
+          </div>
+        </div>
+        <ul class="ws-char-chips" aria-label="Current threads">
+          <li class="ws-char-chip" style="--chip-i:0"><span class="ws-char-chip-k">01</span>Agent evals</li>
+          <li class="ws-char-chip" style="--chip-i:1"><span class="ws-char-chip-k">02</span>B2B buying stack</li>
+          <li class="ws-char-chip" style="--chip-i:2"><span class="ws-char-chip-k">03</span>11-market commerce</li>
+        </ul>
+      </aside>
     </div>
   </header>
 
@@ -356,7 +390,7 @@
       });
     }
   </script>
-  <script src="assets/world-state.js?v=20270106" defer></script>
+  <script src="assets/world-state.js?v=20270107" defer></script>
   <script src="assets/search.js" defer></script>
 </body>
 </html>

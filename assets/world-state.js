@@ -529,4 +529,141 @@
   };
 
   apply();
+
+  // ----- field companion: profile character with typed field notes -----
+  (function companion() {
+    var root = document.querySelector('.ws-companion');
+    if (!root) return;
+    var textEl = root.querySelector('[data-ws-char-text]');
+    var srEl = root.querySelector('[data-ws-char-sr]');
+    var countEl = root.querySelector('[data-ws-char-count]');
+    var meterEl = root.querySelector('[data-ws-char-meter]');
+    var clockEl = root.querySelector('[data-ws-char-clock]');
+    if (!textEl) return;
+
+    var LINES = [
+      "Reading how businesses buy online: the B2B buying stack, step by step.",
+      "Testing agent evals: what a reply must prove before it ships.",
+      "Mapping 11 markets for a healthcare distributor's B2B commerce platform."
+    ];
+    var CYCLE = 6500;
+    var TYPE_MS = 24;
+    var LEAD_MS = 450;
+    var index = 0;
+    var raf = null;
+    var ticker = null;
+    var fadeTimer = null;
+    var visible = true;
+
+    function motion() { return html.getAttribute('data-motion') || 'full'; }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    function showLine(i, typed) {
+      index = ((i % LINES.length) + LINES.length) % LINES.length;
+      textEl.textContent = typed ? '' : LINES[index];
+      if (srEl) srEl.textContent = LINES[index];
+      if (countEl) countEl.textContent = pad(index + 1) + ' / ' + pad(LINES.length);
+      if (meterEl) meterEl.style.transform = 'scaleX(0)';
+    }
+
+    function stop() {
+      if (raf) { window.cancelAnimationFrame(raf); raf = null; }
+      if (ticker) { window.clearInterval(ticker); ticker = null; }
+      if (fadeTimer) { window.clearTimeout(fadeTimer); fadeTimer = null; }
+    }
+
+    function start() {
+      stop();
+      textEl.style.opacity = '1';
+      var m = motion();
+      if (m === 'still' || !visible || document.hidden) {
+        showLine(0, false);
+        return;
+      }
+      if (m === 'calm') {
+        runCalm();
+      } else {
+        runFull();
+      }
+    }
+
+    function runCalm() {
+      showLine(0, false);
+      ticker = window.setInterval(function () {
+        if (!visible || document.hidden || motion() !== 'calm') return;
+        textEl.style.opacity = '0';
+        fadeTimer = window.setTimeout(function () {
+          fadeTimer = null;
+          if (!visible || document.hidden || motion() !== 'calm') return;
+          showLine(index + 1, false);
+          textEl.style.opacity = '1';
+        }, 180);
+      }, CYCLE);
+    }
+
+    function runFull() {
+      var chars = -1;
+      var lineStart = 0;
+      var fading = false;
+      showLine(0, true);
+
+      function frame(now) {
+        if (!visible || document.hidden || motion() !== 'full') { raf = null; return; }
+        if (!lineStart) lineStart = now;
+        var line = LINES[index];
+        var elapsed = now - lineStart;
+        var target = Math.min(line.length, Math.floor(Math.max(0, elapsed - LEAD_MS) / TYPE_MS));
+        if (target !== chars) {
+          chars = target;
+          textEl.textContent = line.slice(0, chars);
+        }
+        if (meterEl) meterEl.style.transform = 'scaleX(' + Math.min(1, elapsed / CYCLE).toFixed(4) + ')';
+        if (elapsed >= CYCLE && !fading) {
+          fading = true;
+          textEl.style.opacity = '0';
+          fadeTimer = window.setTimeout(function () {
+            fadeTimer = null;
+            if (!visible || document.hidden || motion() !== 'full') return;
+            showLine(index + 1, true);
+            textEl.style.opacity = '1';
+            chars = -1;
+            lineStart = 0;
+            fading = false;
+            raf = window.requestAnimationFrame(frame);
+          }, 200);
+          return;
+        }
+        raf = window.requestAnimationFrame(frame);
+      }
+      raf = window.requestAnimationFrame(frame);
+    }
+
+    function tickClock() {
+      if (!clockEl) return;
+      try {
+        var text = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(new Date());
+        clockEl.textContent = text + ' IST';
+      } catch (e) {}
+    }
+    tickClock();
+    window.setInterval(tickClock, 20000);
+
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        var next = entries.some(function (entry) { return entry.isIntersecting; });
+        if (next === visible) return;
+        visible = next;
+        if (visible) start(); else stop();
+      }, { threshold: 0.05 }).observe(root);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+    if (window.MutationObserver) {
+      new MutationObserver(start).observe(html, { attributes: true, attributeFilter: ['data-motion'] });
+    }
+    start();
+  })();
 })();

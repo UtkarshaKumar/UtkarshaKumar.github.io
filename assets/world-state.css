@@ -1489,10 +1489,15 @@ html[data-motion="still"]::view-transition-new(*) {
   .ws-motion-sample { height: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ws-dial-thumb, body.ws *, body.ws *::before, body.ws *::after {
+  html:not([data-motion-override]) .ws-dial-thumb,
+  html:not([data-motion-override]) body.ws *,
+  html:not([data-motion-override]) body.ws *::before,
+  html:not([data-motion-override]) body.ws *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation: none !important; }
+  html:not([data-motion-override]) ::view-transition-old(*),
+  html:not([data-motion-override]) ::view-transition-new(*),
+  html:not([data-motion-override]) ::view-transition-group(*) { animation: none !important; }
 }

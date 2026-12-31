@@ -50,6 +50,7 @@
 
   var STORE = {
     motion: 'ws-motion',
+    motionOverride: 'ws-motion-override',
     lightAuto: 'ws-light-auto',
     lightHour: 'ws-light-hour',
     lightName: 'ws-light'
@@ -98,16 +99,21 @@
   // ----- initial state: URL first, then storage, then device defaults -----
   var params = new URLSearchParams(window.location.search);
 
+  var storedOverride = read(STORE.motionOverride) === 'true';
+
   var state = {
     motion: reduced ? 'still' : 'full',
+    motionOverride: storedOverride,
     lightAuto: true,
     lightHour: 12
   };
 
-  if (!reduced) {
-    var storedMotion = read(STORE.motion);
-    if (storedMotion && MOTIONS.indexOf(storedMotion) !== -1) state.motion = storedMotion;
-    if (params.get('motion') && MOTIONS.indexOf(params.get('motion')) !== -1) state.motion = params.get('motion');
+  // OS Reduce Motion sets the default (Still). An explicit in-page choice overrides it.
+  var storedMotion = read(STORE.motion);
+  if (storedMotion && MOTIONS.indexOf(storedMotion) !== -1 && (!reduced || storedOverride)) state.motion = storedMotion;
+  if (params.get('motion') && MOTIONS.indexOf(params.get('motion')) !== -1) {
+    state.motion = params.get('motion');
+    state.motionOverride = true;
   }
 
   var autoStored = read(STORE.lightAuto);
@@ -142,6 +148,8 @@
 
     html.setAttribute('data-light', name);
     html.setAttribute('data-motion', state.motion);
+    if (state.motionOverride) html.setAttribute('data-motion-override', 'true');
+    else html.removeAttribute('data-motion-override');
 
     var pos = (currentHour / 24) * 100;
     dialEls.forEach(function (dial) {
@@ -159,13 +167,13 @@
     document.querySelectorAll('[data-motion-set]').forEach(function (btn) {
       var active = btn.getAttribute('data-motion-set') === state.motion;
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      btn.disabled = reduced && !active;
     });
     var copy = MOTION_COPY[state.motion] || MOTION_COPY.full;
     document.querySelectorAll('[data-ws-motion-name]').forEach(function (el) { el.textContent = copy.name; });
     document.querySelectorAll('[data-ws-motion-note]').forEach(function (el) { el.textContent = copy.note; });
 
     save(STORE.motion, state.motion);
+    save(STORE.motionOverride, state.motionOverride ? 'true' : 'false');
     save(STORE.lightAuto, auto ? 'true' : 'false');
     save(STORE.lightHour, formatHour(currentHour));
     save(STORE.lightName, name);
@@ -186,8 +194,8 @@
 
   function setMotion(m) {
     if (MOTIONS.indexOf(m) === -1) return;
-    if (reduced && m !== 'still') return;
     state.motion = m;
+    state.motionOverride = true;
     apply();
   }
   function setLight(hour) {

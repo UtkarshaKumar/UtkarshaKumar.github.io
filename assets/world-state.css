@@ -20,7 +20,7 @@ html[data-light="day"] {
   --card: #F8F5EC;
   --ink: #181A1D;
   --ink-soft: #57544C;
-  --ink-faint: #857F72;
+  --ink-faint: #686459;
   --line: #D5CCBB;
   --line-strong: #A69B86;
   --red: #BC4430;
@@ -39,7 +39,7 @@ html[data-light="dawn"] {
   --card: #F8F4F1;
   --ink: #1A191C;
   --ink-soft: #595350;
-  --ink-faint: #877D7C;
+  --ink-faint: #686060;
   --line: #D8CDCA;
   --line-strong: #A79895;
   --red: #B64838;
@@ -54,7 +54,7 @@ html[data-light="dusk"] {
   --card: #F9F3E9;
   --ink: #1D1813;
   --ink-soft: #5B5045;
-  --ink-faint: #8B7C6C;
+  --ink-faint: #6B5F53;
   --line: #D8C9B7;
   --line-strong: #AB9680;
   --red: #AE4129;
@@ -69,7 +69,7 @@ html[data-light="night"] {
   --card: #F5F7F7;
   --ink: #131A20;
   --ink-soft: #4A5760;
-  --ink-faint: #78868D;
+  --ink-faint: #5C676D;
   --line: #CBD5D9;
   --line-strong: #99A8AF;
   --red: #B3462F;

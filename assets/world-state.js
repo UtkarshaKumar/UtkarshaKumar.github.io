@@ -7,6 +7,21 @@
   var body = document.body;
   if (!body || !body.classList.contains('ws')) return;
 
+  // One field-light instrument: rail on desktop, same dial cloned into the mobile menu.
+  (function mountMobileDial() {
+    var menu = document.getElementById('mobile-menu');
+    var railDial = document.querySelector('.ws-rail .ws-dial');
+    if (!menu || !railDial || menu.querySelector('.ws-mobile-light')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'ws-mobile-light';
+    var clone = railDial.cloneNode(true);
+    clone.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    wrap.appendChild(clone);
+    var motionRow = menu.querySelector('.ws-mobile-motion');
+    if (motionRow && motionRow.parentNode) motionRow.insertAdjacentElement('afterend', wrap);
+    else menu.insertBefore(wrap, menu.firstChild);
+  })();
+
   var STORE = {
     motion: 'ws-motion',
     lightAuto: 'ws-light-auto',
@@ -430,6 +445,32 @@
     });
     themeObserver.observe(html, { attributes: true, attributeFilter: ['class'] });
   }
+
+  // Mobile menu gets a search row; the top bar keeps only name and menu.
+  document.addEventListener('DOMContentLoaded', function () {
+    var trig = document.querySelector('.ss-trigger');
+    var menu = document.getElementById('mobile-menu');
+    if (!trig || !menu || menu.querySelector('.ws-mobile-search')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ws-mobile-search';
+    btn.setAttribute('aria-label', 'Search the site');
+    btn.innerHTML = '<span>Search</span>';
+    btn.addEventListener('click', function () {
+      var burger = document.getElementById('hamburger');
+      if (menu.classList.contains('open')) {
+        menu.classList.remove('open');
+        if (burger) {
+          burger.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      }
+      trig.click();
+    });
+    var lightRow = menu.querySelector('.ws-mobile-light');
+    if (lightRow) lightRow.insertAdjacentElement('afterend', btn);
+    else menu.appendChild(btn);
+  });
 
   // expose a small deterministic API for tests and the console
   window.WorldState = {

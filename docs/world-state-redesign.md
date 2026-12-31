@@ -15,7 +15,7 @@ Scale: Standard (static site, shared shell, instruments, no GPU dependency)
 
 ## Governing idea
 
-The site is a field atlas. A persistent left rail holds place, time, and light. One field-light dial retints paper, contour lines, accent, and readout across every page. The user can choose full, calm, or still motion at any time. The content stays still; the world changes around it.
+The site is a field atlas. A persistent left rail holds place, time, and light. One field-light dial retints paper, contour lines, accent, and readout across every page; on mobile the same dial lives inside the menu. The user can choose full, calm, or still motion at any time. The content stays still; the world changes around it.
 
 ## Layer 1: Contract
 
@@ -41,8 +41,8 @@ Combinatorial reach: 4 lights x 2 themes x 3 motion budgets x 8 page templates =
 
 ## Layer 3: Space
 
-- Persistent shell: fixed rail with mark, kicker, coordinates, numbered sections, local clock, light dial; fixed top bar with motion switcher, theme, and search.
-- Shared objects: rail and top bar have their own view-transition names; page title morphs via `ws-title`; route fallback is normal navigation.
+- Persistent shell: fixed rail with mark, kicker, coordinates, numbered sections, local clock, light dial; fixed top bar with motion switcher, theme, and search on desktop. On mobile the header is name plus menu; light, motion, theme, and search live inside the menu.
+- Shared objects: rail and top bar have distinct view-transition names; page title morphs via `ws-title`; route fallback is normal navigation.
 - Route state mapping: rail marks current section; article and guide pages add a top reading progress line.
 - Back or return behavior: browser back keeps shell and stored state; titles return through view transitions where supported.
 - Fallback when transitions are unavailable: standard multi-page navigation, shared CSS and script load state from storage.
@@ -51,14 +51,14 @@ Combinatorial reach: 4 lights x 2 themes x 3 motion budgets x 8 page templates =
 
 | Instrument | Inputs | State field | Keyboard and ARIA | Boundary |
 | --- | --- | --- | --- | --- |
-| Field light dial | drag, click stops, arrow keys, Home, End, preset buttons, Auto | lightHour, lightAuto, lightName | role slider, aria-valuemin 0, max 24, valuenow, valuetext, preset buttons, Auto pressed state | 0 to 24; Auto returns to Bengaluru time |
+| Field light dial | drag, arrow keys, Home, End, presets, Auto; rail on desktop, cloned into mobile menu | lightHour, lightAuto, lightName | role slider, aria-valuemin 0, max 24, valuenow, valuetext, preset buttons, Auto pressed state | 0 to 24; Auto returns to Bengaluru time |
 | Motion switch | pointer and keyboard buttons | motion | role group, aria-pressed per button | full, calm, still |
 | Theme toggle | pointer and keyboard | theme | button aria-label Toggle theme | light, dark |
 | Search | Cmd/Ctrl K, click, typing | route query | existing dialog with combobox semantics | existing search index |
 | Reading progress | scroll | read position | aria-hidden progress line | 0 to 1 |
 | Field canvas | pointer and scroll at full and calm | lightName, motion | decorative canvas aria-hidden | idles on still, hidden tab, reduced motion |
 
-Remove list: no cursor follower, no audio autoplay, no WebGL dependency, no decorative marquee. Every animated surface maps to state and has a still state.
+Remove list: duplicate hero dial removed; hero portrait plate removed and moved to About as a small labelled drawing; mobile header reduced from five controls to name and menu; no cursor follower, no audio autoplay, no WebGL dependency, no decorative marquee. Every animated surface maps to state and has a still state.
 
 ## Layer 5: Material
 
@@ -91,6 +91,7 @@ Remove list: no cursor follower, no audio autoplay, no WebGL dependency, no deco
 ## Acceptance tests
 
 - [x] Desktop 1280 and mobile 390 captures at recipient size.
+- [x] One visible light dial per screen: rail on desktop, menu row on mobile.
 - [x] Light dial changes tokens, canvas, labels, and URL; presets and keyboard work; Auto resets.
 - [x] Motion and theme controls change state, ARIA, and storage.
 - [x] Still mode and reduced motion keep content and navigation.
@@ -106,9 +107,18 @@ Remove list: no cursor follower, no audio autoplay, no WebGL dependency, no deco
 ## Evidence
 
 - Local preview command: `python3 -m http.server 8765 --bind 127.0.0.1` from this worktree, open `http://127.0.0.1:8765/`.
-- Screenshots: `BUILD/holotable/ws-home-desktop.png`, `ws-home-day-full.png`, `ws-home-dusk.png`, `ws-home-dark.png`, `ws-home-dawn.png`, `ws-mobile-home.png`, `ws-mobile-article.png`, `ws-writing.png`, `ws-article.png`, `ws-about.png`, `ws-contact.png`, `ws-experience.png`, `ws-projects.png`.
+- Final screenshots: `BUILD/holotable/ws-final-desktop.png`, `ws-final-full.png`, `ws-final-dusk.png`, `ws-final-dark.png`, `ws-final-mobile.png`, `ws-final-mobile-menu.png`, `ws-final-about.png`. Earlier state captures: `ws-home-dawn.png`, `ws-writing.png`, `ws-article.png`, `ws-contact.png`, `ws-experience.png`, `ws-projects.png`.
 - Commands run: `surface_audit.py` (all layers found), browser state tests via headless Chrome with device metrics and Runtime evaluation.
 - Known gaps: Cal.com iframe needs a live network check; existing product pages under cloudnest and keyboards stay on their own design system; push and deploy not performed.
+
+## Critique round
+
+One fresh-context critic reviewed the rendered desktop and mobile screens and scored 6/10 with three gaps. Fixes applied:
+
+1. Duplicate hero light dial removed. Desktop keeps the rail dial; mobile clones the same dial into the menu. One visible instrument per screen.
+2. Hero portrait plate removed. The illustration now sits on About as a small labelled drawn portrait, so the first screen leads with type and evidence.
+3. Mobile header reduced to name and menu. Light, motion, theme, and search moved inside the menu; the portrait no longer clips at the fold.
+
 
 ## Files
 

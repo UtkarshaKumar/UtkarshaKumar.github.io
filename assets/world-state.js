@@ -1,0 +1,451 @@
+/* World-State layer: one typed state object for theme, motion, light, and route.
+   Vanilla JS, no dependencies. Contract choices persist in localStorage and travel in the URL. */
+(function () {
+  'use strict';
+
+  var html = document.documentElement;
+  var body = document.body;
+  if (!body || !body.classList.contains('ws')) return;
+
+  var STORE = {
+    motion: 'ws-motion',
+    lightAuto: 'ws-light-auto',
+    lightHour: 'ws-light-hour',
+    lightName: 'ws-light'
+  };
+  var MOTIONS = ['full', 'calm', 'still'];
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  function bengaluruNow() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(new Date());
+      var hh = 0, mm = 0;
+      parts.forEach(function (p) {
+        if (p.type === 'hour') hh = parseInt(p.value, 10) % 24;
+        if (p.type === 'minute') mm = parseInt(p.value, 10);
+      });
+      return { hh: hh, mm: mm, hour: hh + mm / 60 };
+    } catch (e) {
+      var d = new Date();
+      return { hh: d.getHours(), mm: d.getMinutes(), hour: d.getHours() + d.getMinutes() / 60 };
+    }
+  }
+
+  function lightName(h) {
+    h = ((h % 24) + 24) % 24;
+    if (h >= 5 && h < 8.5) return 'dawn';
+    if (h >= 8.5 && h < 16.5) return 'day';
+    if (h >= 16.5 && h < 19.5) return 'dusk';
+    return 'night';
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function timeText(h) {
+    var t = ((h % 24) + 24) % 24;
+    var hh = Math.floor(t);
+    var mm = Math.round((t - hh) * 60);
+    if (mm === 60) { hh = (hh + 1) % 24; mm = 0; }
+    return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+  }
+
+  // ----- initial state: URL first, then storage, then device defaults -----
+  var params = new URLSearchParams(window.location.search);
+
+  var state = {
+    motion: reduced ? 'still' : 'full',
+    lightAuto: true,
+    lightHour: 12
+  };
+
+  var storedMotion = read(STORE.motion);
+  if (storedMotion && MOTIONS.indexOf(storedMotion) !== -1) state.motion = storedMotion;
+  if (params.get('motion') && MOTIONS.indexOf(params.get('motion')) !== -1) state.motion = params.get('motion');
+
+  var autoStored = read(STORE.lightAuto);
+  if (autoStored === 'false') {
+    state.lightAuto = false;
+    var storedHour = parseFloat(read(STORE.lightHour));
+    if (!isNaN(storedHour)) state.lightHour = clamp(storedHour, 0, 24);
+  }
+  var urlLight = params.get('light');
+  if (urlLight !== null) {
+    if (urlLight === 'auto') {
+      state.lightAuto = true;
+    } else {
+      var parsed = parseFloat(urlLight);
+      if (!isNaN(parsed)) {
+        state.lightAuto = false;
+        state.lightHour = clamp(parsed, 0, 24);
+      }
+    }
+  }
+
+  var currentHour = state.lightHour;
+
+  // ----- apply state to the document -----
+  var dialEls = Array.prototype.slice.call(document.querySelectorAll('[data-ws-dial]'));
+
+  function apply() {
+    var auto = state.lightAuto;
+    if (auto) currentHour = bengaluruNow().hour;
+    else currentHour = clamp(state.lightHour, 0, 24);
+    var name = lightName(currentHour);
+
+    html.setAttribute('data-light', name);
+    html.setAttribute('data-motion', state.motion);
+
+    var pos = (currentHour / 24) * 100;
+    dialEls.forEach(function (dial) {
+      dial.style.setProperty('--light-pos', pos.toFixed(2) + '%');
+      var track = dial.querySelector('.ws-dial-track');
+      if (track) {
+        track.setAttribute('aria-valuenow', currentHour.toFixed(1));
+        track.setAttribute('aria-valuetext', cap(name) + ' light, ' + timeText(currentHour) + (auto ? ', auto from Bengaluru time' : ''));
+      }
+      var readout = dial.querySelector('[data-ws-light-name]');
+      if (readout) readout.textContent = cap(name) + ' · ' + timeText(currentHour) + (auto ? ' · Auto' : '');
+      var autoBtn = dial.querySelector('[data-ws-light-auto]');
+      if (autoBtn) autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-motion-set]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-motion-set') === state.motion ? 'true' : 'false');
+    });
+
+    save(STORE.motion, state.motion);
+    save(STORE.lightAuto, auto ? 'true' : 'false');
+    save(STORE.lightHour, currentHour.toFixed(2));
+    save(STORE.lightName, name);
+    writeUrl();
+    if (window.WorldField) window.WorldField.sync();
+  }
+
+  function writeUrl() {
+    var q = new URLSearchParams(window.location.search);
+    if (state.lightAuto) q.delete('light');
+    else q.set('light', state.lightHour.toFixed(1));
+    if (state.motion === (reduced ? 'still' : 'full')) q.delete('motion');
+    else q.set('motion', state.motion);
+    var query = q.toString();
+    var next = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
+    try { history.replaceState(null, '', next); } catch (e) {}
+  }
+
+  function setMotion(m) {
+    if (MOTIONS.indexOf(m) === -1) return;
+    state.motion = m;
+    apply();
+  }
+  function setLight(hour) {
+    state.lightAuto = false;
+    state.lightHour = clamp(hour, 0, 24);
+    apply();
+  }
+  function setAuto() {
+    state.lightAuto = true;
+    apply();
+  }
+
+  // ----- controls -----
+  document.querySelectorAll('[data-motion-set]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setMotion(btn.getAttribute('data-motion-set'));
+    });
+  });
+
+  dialEls.forEach(function (dial) {
+    var track = dial.querySelector('.ws-dial-track');
+    if (!track) return;
+
+    dial.querySelectorAll('[data-ws-light-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = parseFloat(btn.getAttribute('data-ws-light-preset'));
+        if (!isNaN(v)) setLight(v);
+      });
+    });
+    var autoBtn = dial.querySelector('[data-ws-light-auto]');
+    if (autoBtn) autoBtn.addEventListener('click', setAuto);
+
+    function hourFromEvent(ev) {
+      var rect = track.getBoundingClientRect();
+      if (!rect.width) return currentHour;
+      return clamp(((ev.clientX - rect.left) / rect.width) * 24, 0, 24);
+    }
+    track.addEventListener('pointerdown', function (ev) {
+      ev.preventDefault();
+      track.setPointerCapture(ev.pointerId);
+      track.classList.add('is-dragging');
+      setLight(hourFromEvent(ev));
+    });
+    track.addEventListener('pointermove', function (ev) {
+      if (!track.classList.contains('is-dragging')) return;
+      setLight(hourFromEvent(ev));
+    });
+    function endDrag(ev) {
+      if (!track.classList.contains('is-dragging')) return;
+      track.classList.remove('is-dragging');
+      try { track.releasePointerCapture(ev.pointerId); } catch (e) {}
+    }
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+
+    track.addEventListener('keydown', function (ev) {
+      var h = currentHour;
+      var step = ev.shiftKey ? 2 : 0.5;
+      var handled = true;
+      switch (ev.key) {
+        case 'ArrowLeft': case 'ArrowDown': h = h - step; break;
+        case 'ArrowRight': case 'ArrowUp': h = h + step; break;
+        case 'PageDown': h = h - 2; break;
+        case 'PageUp': h = h + 2; break;
+        case 'Home': h = 0; break;
+        case 'End': h = 24; break;
+        default: handled = false;
+      }
+      if (!handled) return;
+      ev.preventDefault();
+      setLight(h);
+    });
+  });
+
+  // ----- clock and auto light refresh -----
+  function updateClock() {
+    var now = bengaluruNow();
+    var text = (now.hh < 10 ? '0' : '') + now.hh + ':' + (now.mm < 10 ? '0' : '') + now.mm;
+    document.querySelectorAll('#ws-clock').forEach(function (el) { el.textContent = text + ' IST'; });
+    if (state.lightAuto) apply();
+  }
+  updateClock();
+  window.setInterval(function () {
+    var now = bengaluruNow();
+    var text = (now.hh < 10 ? '0' : '') + now.hh + ':' + (now.mm < 10 ? '0' : '') + now.mm;
+    document.querySelectorAll('#ws-clock').forEach(function (el) { el.textContent = text + ' IST'; });
+    if (state.lightAuto) {
+      var prevName = html.getAttribute('data-light');
+      var n = lightName(now.hour);
+      if (n !== prevName) apply();
+    }
+  }, 20000);
+
+  // ----- active rail link -----
+  (function markRail() {
+    var path = window.location.pathname;
+    var section = 'index';
+    if (/\/writing\/|writing\.html$/.test(path)) section = 'writing';
+    if (/case-studies\//.test(path)) section = 'writing';
+    if (/projects\.html$/.test(path)) section = 'projects';
+    if (/experience\.html$/.test(path)) section = 'experience';
+    if (/about\.html$/.test(path)) section = 'about';
+    if (/contact\.html$/.test(path)) section = 'contact';
+    document.querySelectorAll('.ws-rail-nav a[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === section) a.setAttribute('aria-current', 'page');
+    });
+  })();
+
+  // ----- transform pages get a reading progress line -----
+  (function progress() {
+    var article = document.querySelector('.article-body, .case-study, #guide-body .case-study');
+    if (!article) return;
+    var bar = document.createElement('div');
+    bar.className = 'ws-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<span></span>';
+    document.body.appendChild(bar);
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var rect = article.getBoundingClientRect();
+      var start = window.innerHeight * 0.82;
+      var total = rect.height - window.innerHeight * 0.55;
+      var p = total > 0 ? (start - rect.top) / total : 0;
+      p = clamp(p, 0, 1);
+      bar.style.setProperty('--read-progress', p.toFixed(4));
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+
+  // ----- field canvas: contour strata that respond to light and motion -----
+  window.WorldField = (function () {
+    var host = document.querySelector('#hero, .subpage-hero');
+    if (!host) return { sync: function () {} };
+    var canvas = document.createElement('canvas');
+    canvas.className = 'ws-field-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    host.insertBefore(canvas, host.firstChild);
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return { sync: function () {} };
+
+    var w = 0, h = 0, dpr = 1;
+    var pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+    var raf = null, last = 0, t0 = performance.now();
+    var fieldColor = 'rgba(33,71,91,0.22)';
+
+    function resize() {
+      var rect = host.getBoundingClientRect();
+      w = Math.max(1, rect.width);
+      h = Math.max(1, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      readColor();
+      draw(performance.now());
+    }
+
+    function readColor() {
+      var v = getComputedStyle(html).getPropertyValue('--field-line').trim();
+      if (v) fieldColor = v;
+    }
+
+    function draw(now) {
+      if (!ctx) return;
+      var motion = html.getAttribute('data-motion') || 'full';
+      var light = html.getAttribute('data-light') || 'day';
+      var time = motion === 'still' ? 0 : (now - t0) / 1000;
+      var amp = light === 'night' ? 0.72 : light === 'dusk' ? 1.12 : light === 'dawn' ? 0.92 : 1;
+      var drift = motion === 'still' ? 0 : time * (motion === 'calm' ? 0.012 : 0.028);
+
+      if (motion === 'full') {
+        pointer.x += (pointer.tx - pointer.x) * 0.035;
+        pointer.y += (pointer.ty - pointer.y) * 0.035;
+      }
+
+      ctx.clearRect(0, 0, w, h);
+      var scrollShift = motion === 'still' ? 0 : clamp(window.scrollY * 0.06, 0, 120);
+      var rows = Math.max(15, Math.round(h / 42));
+      var step = w > 900 ? 9 : 12;
+      ctx.lineWidth = 0.8;
+      ctx.strokeStyle = fieldColor;
+
+      for (var i = 0; i < rows; i++) {
+        var baseY = (i / (rows - 1)) * (h * 1.06) - h * 0.03;
+        ctx.beginPath();
+        for (var x = -20; x <= w + 20; x += step) {
+          var nx = x / Math.max(w, 1);
+          var y = baseY
+            + Math.sin(x * 0.0042 + i * 0.52 + drift) * 15 * amp
+            + Math.sin(x * 0.0013 - i * 0.2 + drift * 0.6) * 34 * amp
+            + Math.cos(x * 0.0071 + i * 0.87 + time * 0.004) * 6
+            + (pointer.x * 12)
+            + Math.sin(i * 0.4) * pointer.y * 8
+            - scrollShift * (0.4 + 0.25 * Math.sin(i * 0.3));
+          if (x === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // A few tiny coordinate ticks that make the field read as a chart
+      ctx.fillStyle = fieldColor;
+      var ticks = 7;
+      for (var t = 0; t < ticks; t++) {
+        var tx = ((t + 0.6) / ticks) * w;
+        var ty = h * 0.5 + Math.sin(t * 1.7 + 0.4) * h * 0.2;
+        ctx.beginPath();
+        ctx.arc(tx, ty, 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function loop(now) {
+      if (now - last > 42) {
+        last = now;
+        draw(now);
+      }
+      if ((html.getAttribute('data-motion') || 'full') === 'full' && !document.hidden) {
+        raf = window.requestAnimationFrame(loop);
+      } else {
+        raf = null;
+      }
+    }
+
+    function start() {
+      if (raf) return;
+      if ((html.getAttribute('data-motion') || 'full') !== 'full' || document.hidden) return;
+      raf = window.requestAnimationFrame(loop);
+    }
+
+    function stop() {
+      if (raf) { window.cancelAnimationFrame(raf); raf = null; }
+    }
+
+    function sync() {
+      readColor();
+      draw(performance.now());
+      stop();
+      start();
+    }
+
+    host.addEventListener('pointermove', function (ev) {
+      if ((html.getAttribute('data-motion') || 'full') === 'still') return;
+      var rect = host.getBoundingClientRect();
+      pointer.tx = clamp((ev.clientX - rect.left) / rect.width - 0.5, -0.5, 0.5);
+      pointer.ty = clamp((ev.clientY - rect.top) / rect.height - 0.5, -0.5, 0.5);
+      if ((html.getAttribute('data-motion') || 'full') === 'calm') draw(performance.now());
+    });
+    host.addEventListener('pointerleave', function () {
+      pointer.tx = 0; pointer.ty = 0;
+      if ((html.getAttribute('data-motion') || 'full') === 'calm') draw(performance.now());
+    });
+
+    var resizeTimer = null;
+    function onResize() {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 120);
+    }
+    window.addEventListener('resize', onResize);
+    window.addEventListener('scroll', function () {
+      if ((html.getAttribute('data-motion') || 'full') === 'calm') draw(performance.now());
+    }, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(onResize).observe(host);
+    }
+    resize();
+    start();
+
+    return { sync: sync, redraw: function () { draw(performance.now()); } };
+  })();
+
+  // theme toggles from existing inline script mutate html.dark; refresh canvas colors
+  if (window.MutationObserver) {
+    var themeObserver = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        if (mutations[i].attributeName === 'class') {
+          if (window.WorldField) window.WorldField.sync();
+          break;
+        }
+      }
+    });
+    themeObserver.observe(html, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  // expose a small deterministic API for tests and the console
+  window.WorldState = {
+    get: function () {
+      return {
+        theme: html.classList.contains('dark') ? 'dark' : 'light',
+        motion: state.motion,
+        lightAuto: state.lightAuto,
+        lightHour: currentHour,
+        lightName: lightName(currentHour)
+      };
+    },
+    setMotion: setMotion,
+    setLight: setLight,
+    setAuto: setAuto
+  };
+
+  apply();
+})();

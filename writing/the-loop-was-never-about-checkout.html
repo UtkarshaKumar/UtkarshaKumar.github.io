@@ -77,14 +77,51 @@
   <title>The loop was never about checkout, Utkarsha Kumar</title>
 
   <meta name="color-scheme" content="light dark">
-  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark')d.classList.add('dark');d.classList.add('js')})();</script>
+  <script>(function(){var d=document.documentElement,t,l,m;try{t=localStorage.getItem('theme');l=localStorage.getItem('ws-light');m=localStorage.getItem('ws-motion')}catch(e){}if(t==='dark')d.classList.add('dark');if(l)d.setAttribute('data-light',l);if(m)d.setAttribute('data-motion',m);d.classList.add('js')})();</script>
   <link rel="preload" href="../fonts/bricolage-grotesque/BricolageGrotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/instrument-sans/InstrumentSans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/styles.css?v=20261217">
+  <link rel="stylesheet" href="../assets/world-state.css?v=20270101">
 </head>
 
-<body>
+<body class="ws" data-template="article">
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== WORLD RAIL ===== -->
+  <aside class="ws-rail" aria-label="Site index">
+    <a class="ws-mark" href="../index.html" aria-label="Utkarsha Kumar, home">
+      <span class="ws-mark-glyph" aria-hidden="true">UK</span>
+      <span class="ws-mark-name">Utkarsha<br>Kumar</span>
+    </a>
+    <p class="ws-rail-kicker">Field notes on commerce, agents and systems.</p>
+    <p class="ws-rail-coords">12.97&deg; N, 77.59&deg; E<br>Bengaluru, India</p>
+    <nav class="ws-rail-nav" aria-label="Sections">
+      <a href="../writing.html" data-nav="writing"><span>01</span>Writing</a>
+      <a href="../projects.html" data-nav="projects"><span>02</span>Projects</a>
+      <a href="../experience.html" data-nav="experience"><span>03</span>Experience</a>
+      <a href="../about.html" data-nav="about"><span>04</span>About</a>
+      <a href="../contact.html" data-nav="contact"><span>05</span>Contact</a>
+    </nav>
+    <div class="ws-rail-foot">
+      <div class="ws-rail-clock"><span>Local time</span><span id="ws-clock">--:-- IST</span></div>
+      <div class="ws-dial" data-ws-dial>
+        <div class="ws-dial-top"><span class="ws-label">Field light</span><span class="ws-dial-value" data-ws-light-name>Day</span></div>
+        <div class="ws-dial-track" role="slider" tabindex="0" aria-label="Field light, hour of day" aria-valuemin="0" aria-valuemax="24" aria-valuenow="12" aria-valuetext="Day light">
+          <span class="ws-dial-fill"></span>
+          <span class="ws-dial-thumb"></span>
+        </div>
+        <div class="ws-dial-ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+        <div class="ws-dial-actions">
+          <button type="button" data-ws-light-preset="6.5">Dawn</button>
+          <button type="button" data-ws-light-preset="12">Day</button>
+          <button type="button" data-ws-light-preset="18">Dusk</button>
+          <button type="button" data-ws-light-preset="22">Night</button>
+          <button type="button" data-ws-light-auto aria-pressed="true">Auto</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
 
   <!-- ===== NAV ===== -->
   <nav id="top">
@@ -105,7 +142,12 @@
         <a href="https://medium.com/@utkarshsingh_96177" target="_blank" rel="noopener" class="nav-btn" title="Medium" aria-label="Medium">
           <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
         </a>
-        <button class="nav-btn" id="themeToggle" aria-label="Toggle theme">
+        <div class="ws-contract ws-contract--desktop" role="group" aria-label="Motion budget">
+          <button type="button" data-motion-set="full" aria-pressed="true">Full</button>
+          <button type="button" data-motion-set="calm" aria-pressed="false">Calm</button>
+          <button type="button" data-motion-set="still" aria-pressed="false">Still</button>
+        </div>
+                <button class="nav-btn" id="themeToggle" aria-label="Toggle theme">
           <svg class="icon-moon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
@@ -127,6 +169,14 @@
           <svg class="icon-sun" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg>
           <span id="mobileThemeLabel">Dark</span>
         </button>
+      </div>
+      <div class="ws-mobile-motion">
+        <span>Motion</span>
+        <div class="ws-contract ws-contract--mobile" role="group" aria-label="Motion budget">
+          <button type="button" data-motion-set="full" aria-pressed="true">Full</button>
+          <button type="button" data-motion-set="calm" aria-pressed="false">Calm</button>
+          <button type="button" data-motion-set="still" aria-pressed="false">Still</button>
+        </div>
       </div>
       <a href="../experience.html">Experience</a>
       <a href="../writing.html">Writing</a>
@@ -238,6 +288,7 @@
       });
     }
   </script>
+  <script src="../assets/world-state.js?v=20270101" defer></script>
   <script src="../assets/search.js" defer></script>
 </body>
 </html>

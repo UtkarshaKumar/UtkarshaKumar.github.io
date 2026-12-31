@@ -1,0 +1,118 @@
+# World-State Spec: Personal Site, Field Atlas
+
+Date: 2027-01-01
+Owner: Utkarsha Kumar
+Scale: Standard (static site, shared shell, instruments, no GPU dependency)
+
+## Frame
+
+- Promise: a personal atlas for writing and work that behaves like one place with changing light, not a stack of pages.
+- Job to be done: read essays, see the practice, and reach contact without friction.
+- Recipient and viewport: desktop 1280 to 1440 and mobile 390. Content first.
+- Must never break: writing sync markers, contact form, Cal.com embed, search index, sitemap, and public title wording.
+- Content sources and pipeline: static HTML in this repo, hourly `sync_writing.py` and `sync_projects_and_llms.py`, product pages untouched.
+- Privacy and publication constraints: no hire-me framing in visible copy, no publication or push in this branch.
+
+## Governing idea
+
+The site is a field atlas. A persistent left rail holds place, time, and light. One field-light dial retints paper, contour lines, accent, and readout across every page. The user can choose full, calm, or still motion at any time. The content stays still; the world changes around it.
+
+## Layer 1: Contract
+
+| Switch | Values | Default | Storage | Control label |
+| --- | --- | --- | --- | --- |
+| Motion | full, calm, still | reduced-motion device gets still, otherwise full | ws-motion and ?motion= | Full, Calm, Still |
+| Theme | light, dark | saved theme else light | theme | Toggle theme |
+| Sound | none | off | none | not used |
+| Input | pointer, touch, keyboard | detected | automatic | dial supports drag and keys |
+
+## Layer 2: State
+
+| Field | Type | Values | URL or storage | Drives |
+| --- | --- | --- | --- | --- |
+| theme | string | light, dark | storage `theme` | token set, canvas color, icons |
+| motion | enum | full, calm, still | storage plus URL | canvas loop, transitions, CSS duration |
+| lightAuto | bool | true, false | storage plus URL | dial follows Bengaluru time |
+| lightHour | number | 0 to 24 | storage plus URL `light` | resolved light state |
+| lightName | enum | dawn, day, dusk, night | html data-light | CSS tokens, canvas amplitude, readout |
+| route | path | page route | browser | rail current link, view transition title |
+
+Combinatorial reach: 4 lights x 2 themes x 3 motion budgets x 8 page templates = 192 visual states from one content model and one shared shell.
+
+## Layer 3: Space
+
+- Persistent shell: fixed rail with mark, kicker, coordinates, numbered sections, local clock, light dial; fixed top bar with motion switcher, theme, and search.
+- Shared objects: rail and top bar have their own view-transition names; page title morphs via `ws-title`; route fallback is normal navigation.
+- Route state mapping: rail marks current section; article and guide pages add a top reading progress line.
+- Back or return behavior: browser back keeps shell and stored state; titles return through view transitions where supported.
+- Fallback when transitions are unavailable: standard multi-page navigation, shared CSS and script load state from storage.
+
+## Layer 4: Instruments
+
+| Instrument | Inputs | State field | Keyboard and ARIA | Boundary |
+| --- | --- | --- | --- | --- |
+| Field light dial | drag, click stops, arrow keys, Home, End, preset buttons, Auto | lightHour, lightAuto, lightName | role slider, aria-valuemin 0, max 24, valuenow, valuetext, preset buttons, Auto pressed state | 0 to 24; Auto returns to Bengaluru time |
+| Motion switch | pointer and keyboard buttons | motion | role group, aria-pressed per button | full, calm, still |
+| Theme toggle | pointer and keyboard | theme | button aria-label Toggle theme | light, dark |
+| Search | Cmd/Ctrl K, click, typing | route query | existing dialog with combobox semantics | existing search index |
+| Reading progress | scroll | read position | aria-hidden progress line | 0 to 1 |
+| Field canvas | pointer and scroll at full and calm | lightName, motion | decorative canvas aria-hidden | idles on still, hidden tab, reduced motion |
+
+Remove list: no cursor follower, no audio autoplay, no WebGL dependency, no decorative marquee. Every animated surface maps to state and has a still state.
+
+## Layer 5: Material
+
+- Type roles: Bricolage Grotesque for display and interface titles; ET Book serif for literary section titles, essay body, dial readouts, portrait caption; Instrument Sans for labels and body; mono for dates and clock.
+- Color and surface tokens: warm paper, navy-black ink, vermilion accent, low-contrast contour lines, subtle paper grain.
+- State tokens: four light states for paper, line, field, glow, and accent; dark theme pairs with each.
+- Texture, atmosphere, or sound: contour field canvas in hero, grain overlay, radial glow from light state. No sound.
+- Legacy styles that must keep working: product pages untouched, contact form, scheduler iframe, search dialog, mobile menu, theme storage key `theme`.
+
+## Layer 0: Motion tokens
+
+| Role | Value |
+| --- | --- |
+| fast feedback | 140ms |
+| standard feedback | 280ms |
+| state repaint | 650ms |
+| editorial transition | 1.6s token available |
+| easing | cubic-bezier(0.22, 1, 0.36, 1) |
+
+## Fallbacks and kill switches
+
+| Feature | Failure | Fallback |
+| --- | --- | --- |
+| View transitions | API missing or unsupported | Normal navigation; state persists in storage |
+| Field canvas | Canvas unavailable | Glow gradient and static paper still show |
+| Motion | Still, reduced-motion, hidden tab | Canvas stops, transitions collapse, content unchanged |
+| Dial | JS blocked | Content, links, theme bootstrap, and nav still work |
+| Search | Index fetch fails | Dialog still opens with empty results, existing behavior |
+
+## Acceptance tests
+
+- [x] Desktop 1280 and mobile 390 captures at recipient size.
+- [x] Light dial changes tokens, canvas, labels, and URL; presets and keyboard work; Auto resets.
+- [x] Motion and theme controls change state, ARIA, and storage.
+- [x] Still mode and reduced motion keep content and navigation.
+- [x] Shared URL reproduces state; navigation preserves stored state on another page.
+- [x] Search dialog opens and returns matching results.
+- [x] Contact form fields and scheduler block render.
+- [x] Existing pages keep markup markers for writing and project sync.
+- [x] `surface_audit.py` reports every layer signal found.
+- [x] No console errors after removing duplicate view-transition names.
+- [ ] Cal.com iframe live load not verified in local headless browser.
+- [ ] View transition morph not recorded frame by frame; fallback and console clean verified.
+
+## Evidence
+
+- Local preview command: `python3 -m http.server 8765 --bind 127.0.0.1` from this worktree, open `http://127.0.0.1:8765/`.
+- Screenshots: `BUILD/holotable/ws-home-desktop.png`, `ws-home-day-full.png`, `ws-home-dusk.png`, `ws-home-dark.png`, `ws-home-dawn.png`, `ws-mobile-home.png`, `ws-mobile-article.png`, `ws-writing.png`, `ws-article.png`, `ws-about.png`, `ws-contact.png`, `ws-experience.png`, `ws-projects.png`.
+- Commands run: `surface_audit.py` (all layers found), browser state tests via headless Chrome with device metrics and Runtime evaluation.
+- Known gaps: Cal.com iframe needs a live network check; existing product pages under cloudnest and keyboards stay on their own design system; push and deploy not performed.
+
+## Files
+
+- `assets/world-state.css`: material, layout, contract styling, motion contract.
+- `assets/world-state.js`: state object, dial, keyboard, clock, canvas field, progress.
+- `scripts/sync_writing.py`: article template updated with shell for future syncs.
+- `.claude/skills/world-state-design/`: abstract skill and templates outside the site repo.

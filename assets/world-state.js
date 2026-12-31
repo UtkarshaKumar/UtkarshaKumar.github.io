@@ -486,6 +486,45 @@
     themeObserver.observe(html, { attributes: true, attributeFilter: ['class'] });
   }
 
+  // Mobile menu: group social links, lock page scroll while open, close on Escape or outside tap.
+  document.addEventListener('DOMContentLoaded', function () {
+    var burger = document.getElementById('hamburger');
+    var menu = document.getElementById('mobile-menu');
+    if (burger && menu) {
+      burger.setAttribute('aria-controls', 'mobile-menu');
+      var socialLinks = menu.querySelectorAll('a.m-accent');
+      if (socialLinks.length && !menu.querySelector('.ws-mobile-socials')) {
+        var socialWrap = document.createElement('div');
+        socialWrap.className = 'ws-mobile-socials';
+        socialLinks[0].parentNode.insertBefore(socialWrap, socialLinks[0]);
+        Array.prototype.forEach.call(socialLinks, function (a) { socialWrap.appendChild(a); });
+      }
+      var syncLock = function () {
+        body.classList.toggle('ws-menu-open', menu.classList.contains('open'));
+      };
+      if (window.MutationObserver) {
+        var menuObserver = new MutationObserver(syncLock);
+        menuObserver.observe(menu, { attributes: true, attributeFilter: ['class'] });
+        menuObserver.observe(burger, { attributes: true, attributeFilter: ['class'] });
+      }
+      var closeMenu = function (refocus) {
+        menu.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+        syncLock();
+        if (refocus) burger.focus();
+      };
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu(true);
+      });
+      document.addEventListener('pointerdown', function (e) {
+        if (!menu.classList.contains('open')) return;
+        if (menu.contains(e.target) || burger.contains(e.target)) return;
+        closeMenu(false);
+      });
+    }
+  });
+
   // Mobile menu gets a search row; the top bar keeps only name and menu.
   document.addEventListener('DOMContentLoaded', function () {
     var trig = document.querySelector('.ss-trigger');

@@ -831,12 +831,13 @@ def render_row(it):
     target = "" if it.get("local_path") else ' target="_blank" rel="noopener"'
     safe_date = html_lib.escape(it["date_disp"] or "")
     safe_title = html_lib.escape(it["title"])
-    safe_source = html_lib.escape(it["source"])
+    safe_source = "" if it["source"] == "Site" else html_lib.escape(it["source"])
+    source_span = f'<span class="wsource">{safe_source}</span>' if safe_source else ""
     return (
         f'<a class="wrow" href="{href}"{target}>'
         f'<span class="wdate">{safe_date}</span>'
         f'<span class="wtitle">{safe_title}</span>'
-        f'<span class="wsource">{safe_source}</span>'
+        f"{source_span}"
         f"</a>"
     )
 
@@ -928,7 +929,7 @@ def main():
         full_block = "\n".join(render_row(it) for it in merged)
         homepage_items = [it for it in merged if it.get("homepage", True)]
         latest_block = "\n".join(render_row(it) for it in homepage_items[:HOMEPAGE_LATEST_COUNT])
-        guide_row = '<a class="wrow" href="case-studies/b2b-buying-stack.html"><span class="wdate">2026-10</span><span class="wtitle">Guide: How to build a B2B buying stack on composable or SAP Commerce</span><span class="wsource">Site</span></a>'
+        guide_row = '<a class="wrow" href="case-studies/b2b-buying-stack.html"><span class="wdate">2026-10</span><span class="wtitle">Guide: How to build a B2B buying stack on composable or SAP Commerce</span></a>'
         rows = latest_block.split("\n")
         at = next((i for i, r in enumerate(rows) if "the-loop-was-never-about-checkout" in r), len(rows))
         rows.insert(at, guide_row)

@@ -239,8 +239,11 @@ body.ws .section-desc {
   padding: 28px 24px 22px;
   background: var(--paper-2);
   border-right: 1px solid var(--line);
+  overflow-y: auto;
+  scrollbar-width: none;
   transition: background-color var(--ws-slow) var(--ws-ease), border-color var(--ws-slow) var(--ws-ease);
 }
+.ws-rail::-webkit-scrollbar { display: none; }
 .ws-mark {
   display: flex;
   align-items: center;
@@ -1469,6 +1472,18 @@ html[data-motion="still"]::view-transition-new(*) {
   body.ws .scheduler-embed { min-height: 760px; }
   body.ws .scheduler-embed iframe { height: 800px; }
   body.ws .ws-dial-actions { gap: 0.35rem 0.7rem; }
+}
+/* Short laptop viewports: keep the dial and motion readout above the fold. */
+@media (max-height: 820px) and (min-width: 769px) {
+  .ws-rail { padding: 18px 24px 14px; }
+  .ws-rail-kicker { margin-top: 0.8rem; }
+  .ws-rail-coords { margin-top: 0.55rem; line-height: 1.55; }
+  .ws-rail-nav { margin-top: 1.1rem; }
+  .ws-rail-nav a { padding: 0.42rem 0; }
+  .ws-rail-foot { padding-top: 0.8rem; }
+  .ws-rail-clock { padding-bottom: 0.6rem; margin-bottom: 0.65rem; }
+  .ws-motion-readout { margin-top: 0.55rem; padding-top: 0.55rem; gap: 0.35rem; }
+  .ws-motion-sample { height: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ws-dial-thumb, body.ws *, body.ws *::before, body.ws *::after {

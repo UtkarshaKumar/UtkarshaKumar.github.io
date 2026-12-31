@@ -22,6 +22,32 @@
     else menu.insertBefore(wrap, menu.firstChild);
   })();
 
+  var MOTION_COPY = {
+    full: { name: 'Full', note: 'Drifting field, eased pointer, animated pages' },
+    calm: { name: 'Calm', note: 'Slow drift, direct pointer, quick fades' },
+    still: { name: 'Still', note: 'Frozen field, instant changes' }
+  };
+
+  // A live sample and plain-language note beside the contract so each tier is legible on click.
+  (function mountMotionReadout() {
+    function make() {
+      var wrap = document.createElement('div');
+      wrap.className = 'ws-motion-readout';
+      wrap.innerHTML = '<div class="ws-motion-head"><span class="ws-label">Motion</span><span class="ws-motion-name" data-ws-motion-name>Full</span></div>'
+        + '<div class="ws-motion-sample" aria-hidden="true"></div>'
+        + '<p class="ws-motion-note" data-ws-motion-note></p>';
+      return wrap;
+    }
+    var railFoot = document.querySelector('.ws-rail-foot');
+    if (railFoot && !railFoot.querySelector('.ws-motion-readout')) railFoot.appendChild(make());
+    var mobileRow = document.querySelector('.ws-mobile-motion');
+    if (mobileRow && mobileRow.parentNode && !mobileRow.parentNode.querySelector('.ws-motion-readout--mobile')) {
+      var m = make();
+      m.classList.add('ws-motion-readout--mobile');
+      mobileRow.insertAdjacentElement('afterend', m);
+    }
+  })();
+
   var STORE = {
     motion: 'ws-motion',
     lightAuto: 'ws-light-auto',
@@ -130,6 +156,9 @@
     document.querySelectorAll('[data-motion-set]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-motion-set') === state.motion ? 'true' : 'false');
     });
+    var copy = MOTION_COPY[state.motion] || MOTION_COPY.full;
+    document.querySelectorAll('[data-ws-motion-name]').forEach(function (el) { el.textContent = copy.name; });
+    document.querySelectorAll('[data-ws-motion-note]').forEach(function (el) { el.textContent = copy.note; });
 
     save(STORE.motion, state.motion);
     save(STORE.lightAuto, auto ? 'true' : 'false');
@@ -327,11 +356,14 @@
       var light = html.getAttribute('data-light') || 'day';
       var time = motion === 'still' ? 0 : (now - t0) / 1000;
       var amp = light === 'night' ? 0.72 : light === 'dusk' ? 1.12 : light === 'dawn' ? 0.92 : 1;
-      var drift = motion === 'still' ? 0 : time * (motion === 'calm' ? 0.012 : 0.028);
+      var drift = motion === 'still' ? 0 : time * (motion === 'calm' ? 0.006 : 0.028);
 
       if (motion === 'full') {
         pointer.x += (pointer.tx - pointer.x) * 0.035;
         pointer.y += (pointer.ty - pointer.y) * 0.035;
+      } else if (motion === 'calm') {
+        pointer.x += (pointer.tx - pointer.x) * 0.16;
+        pointer.y += (pointer.ty - pointer.y) * 0.16;
       }
 
       ctx.clearRect(0, 0, w, h);
@@ -375,7 +407,7 @@
         last = now;
         draw(now);
       }
-      if ((html.getAttribute('data-motion') || 'full') === 'full' && !document.hidden) {
+      if ((html.getAttribute('data-motion') || 'full') !== 'still' && !document.hidden) {
         raf = window.requestAnimationFrame(loop);
       } else {
         raf = null;
@@ -384,7 +416,7 @@
 
     function start() {
       if (raf) return;
-      if ((html.getAttribute('data-motion') || 'full') !== 'full' || document.hidden) return;
+      if ((html.getAttribute('data-motion') || 'full') === 'still' || document.hidden) return;
       raf = window.requestAnimationFrame(loop);
     }
 

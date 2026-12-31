@@ -447,6 +447,37 @@ body.ws .section-desc {
   border-bottom-color: var(--red);
 }
 
+/* ===== MOTION READOUT AND SAMPLE ===== */
+.ws-motion-readout {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.ws-motion-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
+.ws-motion-name { font-family: var(--serif); font-style: italic; font-size: 0.9rem; color: var(--ink); }
+.ws-motion-sample {
+  height: 20px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background-color: var(--paper-2);
+  background-image: repeating-linear-gradient(174deg, transparent 0 6px, var(--field-line) 6px 7px, transparent 7px 13px);
+  background-size: 26px 100%;
+  animation: ws-sample-drift 1.6s linear infinite;
+}
+@keyframes ws-sample-drift { to { background-position: 26px 0; } }
+html[data-motion="calm"] .ws-motion-sample { animation-duration: 6.4s; }
+html[data-motion="still"] .ws-motion-sample { animation: none; }
+.ws-motion-note { margin: 0; font-size: 0.63rem; line-height: 1.5; color: var(--ink-faint); }
+.ws-motion-readout--mobile {
+  margin: 0;
+  padding: 0.75rem 1.5rem 0.85rem;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+
 /* ===== TOP NAV ===== */
 body.ws nav#top {
   left: var(--rail-w);
@@ -1340,9 +1371,15 @@ body.ws .hero-h1, body.ws .subpage-hero .impact-title { view-transition-name: ws
 @keyframes ws-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* ===== MOTION CONTRACT ===== */
-html[data-motion="calm"] .ws-field-canvas { opacity: 0.72; }
+html[data-motion="calm"] .ws-field-canvas { opacity: 0.82; }
 html[data-motion="calm"] .ws-dial-thumb,
 html[data-motion="calm"] .wtitle { transition-duration: 180ms; }
+html[data-motion="calm"]::view-transition-old(root),
+html[data-motion="calm"]::view-transition-new(root),
+html[data-motion="calm"]::view-transition-old(ws-title),
+html[data-motion="calm"]::view-transition-new(ws-title) {
+  animation-duration: 140ms !important;
+}
 html[data-motion="still"] *,
 html[data-motion="still"] *::before,
 html[data-motion="still"] *::after {

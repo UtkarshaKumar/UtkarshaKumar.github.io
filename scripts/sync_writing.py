@@ -596,7 +596,7 @@ $jsonld
       <button class="nav-toggle" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
           <path class="toggle-line line-top" d="M2,7 L22,7"/>
-          <path class="toggle-line line-mid" d="M5,12 L22,12"/>
+          <path class="toggle-line line-mid" d="M2,12 L22,12"/>
           <path class="toggle-line line-bot" d="M2,17 L22,17"/>
         </svg>
       </button>
@@ -826,16 +826,29 @@ def fetch_local_items(taken_slugs):
 
 # ── list rendering + injection ──────────────────────────────────────────
 
-def render_row(it):
+def render_plate(idx, title):
+    glyph = next((c.upper() for c in title if c.isalnum()), "U")
+    variant = idx % 3
+    return (
+        f'<span class="wplate wplate--{variant}" aria-hidden="true">'
+        f'<span class="wplate-k">{idx + 1:02d}</span>'
+        f'<span class="wplate-g">{html_lib.escape(glyph)}</span>'
+        f"</span>"
+    )
+
+
+def render_row(it, idx=0):
     href = it.get("local_path") or it["url"]
     target = "" if it.get("local_path") else ' target="_blank" rel="noopener"'
     safe_date = html_lib.escape(it["date_disp"] or "")
     safe_title = html_lib.escape(it["title"])
     safe_source = "" if it["source"] == "Site" else html_lib.escape(it["source"])
     source_span = f'<span class="wsource">{safe_source}</span>' if safe_source else ""
+    plate = render_plate(idx, it["title"])
     return (
         f'<a class="wrow" href="{href}"{target}>'
         f'<span class="wdate">{safe_date}</span>'
+        f"{plate}"
         f'<span class="wtitle">{safe_title}</span>'
         f"{source_span}"
         f"</a>"
@@ -926,14 +939,17 @@ def main():
     merged = sorted(notion_items + medium_items + local_items, key=lambda x: x["sort_key"], reverse=True)
 
     if merged:
-        full_block = "\n".join(render_row(it) for it in merged)
-        homepage_items = [it for it in merged if it.get("homepage", True)]
-        latest_block = "\n".join(render_row(it) for it in homepage_items[:HOMEPAGE_LATEST_COUNT])
-        guide_row = '<a class="wrow" href="case-studies/b2b-buying-stack.html"><span class="wdate">2026-10</span><span class="wtitle">Guide: How to build a B2B buying stack on composable or SAP Commerce</span></a>'
-        rows = latest_block.split("\n")
-        at = next((i for i, r in enumerate(rows) if "the-loop-was-never-about-checkout" in r), len(rows))
-        rows.insert(at, guide_row)
-        latest_block = "\n".join(rows)
+        full_block = "\n".join(render_row(it, i + 1) for i, it in enumerate(merged))
+        homepage_items = [it for it in merged if it.get("homepage", True)][:HOMEPAGE_LATEST_COUNT]
+        guide_item = {
+            "local_path": "case-studies/b2b-buying-stack.html",
+            "date_disp": "2026-10",
+            "title": "Guide: How to build a B2B buying stack on composable or SAP Commerce",
+            "source": "Site",
+        }
+        at = next((i for i, it in enumerate(homepage_items) if "the-loop-was-never-about-checkout" in (it.get("local_path") or it["url"])), len(homepage_items))
+        home = homepage_items[:at] + [guide_item] + homepage_items[at:]
+        latest_block = "\n".join(render_row(it, i) for i, it in enumerate(home))
     else:
         full_block = latest_block = '<div class="wlist-empty">Nothing published yet.</div>'
 

@@ -29,8 +29,8 @@
   <script>(function(){var d=document.documentElement,t,l,m,o;try{t=localStorage.getItem('theme');l=localStorage.getItem('ws-light');m=localStorage.getItem('ws-motion');o=localStorage.getItem('ws-motion-override')==='true'}catch(e){}if(t==='dark')d.classList.add('dark');if(l)d.setAttribute('data-light',l);var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(r&&!o)d.setAttribute('data-motion','still');else if(m)d.setAttribute('data-motion',m);if(o)d.setAttribute('data-motion-override','true');d.classList.add('js')})();</script>
   <link rel="preload" href="fonts/bricolage-grotesque/BricolageGrotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-sans/InstrumentSans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css?v=20270106">
-  <link rel="stylesheet" href="assets/world-state.css?v=20270110">
+  <link rel="stylesheet" href="assets/styles.css?v=20270111">
+  <link rel="stylesheet" href="assets/world-state.css?v=20270112">
 </head>
 
 <body class="ws" data-template="page">
@@ -104,7 +104,7 @@
       <button class="nav-toggle" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
           <path class="toggle-line line-top" d="M2,7 L22,7"/>
-          <path class="toggle-line line-mid" d="M5,12 L22,12"/>
+          <path class="toggle-line line-mid" d="M2,12 L22,12"/>
           <path class="toggle-line line-bot" d="M2,17 L22,17"/>
         </svg>
       </button>

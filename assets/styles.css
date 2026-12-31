@@ -261,9 +261,8 @@ nav#top {
 .nav-toggle:hover { border-color: var(--line); background: var(--card); }
 .toggle-line { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; transition: d 0.32s ease, opacity 0.2s ease; }
 .line-top { d: path("M2,7 L22,7"); }
-.line-mid { d: path("M5,12 L22,12"); }
+.line-mid { d: path("M2,12 L22,12"); }
 .line-bot { d: path("M2,17 L22,17"); }
-.nav-toggle:not(.open):hover .line-mid { d: path("M2,12 L22,12"); }
 .nav-toggle.open { color: var(--red); }
 .nav-toggle.open .line-top { d: path("M4,4 L20,20"); }
 .nav-toggle.open .line-mid { d: path("M12,12 L12,12"); opacity: 0; }

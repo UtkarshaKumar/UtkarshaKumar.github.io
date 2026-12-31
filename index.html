@@ -88,8 +88,8 @@
   <script>(function(){var d=document.documentElement,t,l,m,o;try{t=localStorage.getItem('theme');l=localStorage.getItem('ws-light');m=localStorage.getItem('ws-motion');o=localStorage.getItem('ws-motion-override')==='true'}catch(e){}if(t==='dark')d.classList.add('dark');if(l)d.setAttribute('data-light',l);var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(r&&!o)d.setAttribute('data-motion','still');else if(m)d.setAttribute('data-motion',m);if(o)d.setAttribute('data-motion-override','true');d.classList.add('js')})();</script>
   <link rel="preload" href="fonts/bricolage-grotesque/BricolageGrotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-sans/InstrumentSans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css?v=20270106">
-  <link rel="stylesheet" href="assets/world-state.css?v=20270110">
+  <link rel="stylesheet" href="assets/styles.css?v=20270111">
+  <link rel="stylesheet" href="assets/world-state.css?v=20270112">
 </head>
 
 <body class="ws" data-template="home">
@@ -163,7 +163,7 @@
       <button class="nav-toggle" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
           <path class="toggle-line line-top" d="M2,7 L22,7"/>
-          <path class="toggle-line line-mid" d="M5,12 L22,12"/>
+          <path class="toggle-line line-mid" d="M2,12 L22,12"/>
           <path class="toggle-line line-bot" d="M2,17 L22,17"/>
         </svg>
       </button>
@@ -232,7 +232,14 @@
           </figure>
           <div class="ws-char-bubble">
             <div class="ws-char-bubble-top">
-              <span class="ws-char-tag">Field note</span>
+              <span class="ws-char-tag"><span class="ws-char-sprite" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" focusable="false" aria-hidden="true">
+                <path class="sprite-ground" d="M3 18.6c3-1.4 6-1.4 9 0s6 1.4 9 0" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+                <path class="sprite-body" d="M12 2.9c4.5 0 7.3 3.2 7.3 7.4 0 3.7-2.8 6.2-7.3 6.2s-7.3-2.5-7.3-6.2C4.7 6.1 7.5 2.9 12 2.9Z" stroke="currentColor" stroke-width="1.4"/>
+                <circle class="sprite-eye sprite-eye-l" cx="9.4" cy="9.9" r="1.15" fill="currentColor"/>
+                <circle class="sprite-eye sprite-eye-r" cx="14.6" cy="9.9" r="1.15" fill="currentColor"/>
+                <path class="sprite-mouth" d="M10.2 13.1c.6.5 1.2.8 1.8.8s1.2-.3 1.8-.8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                <circle class="sprite-seed" cx="19.6" cy="5.2" r="1.85" fill="var(--red)"/>
+              </svg></span>Field note</span>
               <span class="ws-char-count" data-ws-char-count aria-hidden="true">01 / 03</span>
             </div>
             <p class="ws-char-line">
@@ -294,12 +301,12 @@
       <div class="split-body">
       <div class="wlist">
         <!-- LATEST_WRITING_START -->
-<a class="wrow" href="writing/decide-what-a-good-answer-is-before-you-build-the-agent.html"><span class="wdate">2026-10</span><span class="wtitle">Define a good answer before you build a shopping agent</span></a>
-<a class="wrow" href="writing/copy-the-rule-not-the-screen.html"><span class="wdate">2026-08</span><span class="wtitle">Copy rules, not screens</span></a>
-<a class="wrow" href="writing/evals-are-the-new-requirements-doc.html"><span class="wdate">2026-07</span><span class="wtitle">Evals are the new requirements doc</span></a>
-<a class="wrow" href="case-studies/b2b-buying-stack.html"><span class="wdate">2026-10</span><span class="wtitle">Guide: How to build a B2B buying stack on composable or SAP Commerce</span></a>
-<a class="wrow" href="writing/the-loop-was-never-about-checkout.html"><span class="wdate">2026-07</span><span class="wtitle">The loop was never about checkout</span></a>
-<a class="wrow" href="writing/why-understanding-how-agents-think-makes-you-a-better-product-manager.html"><span class="wdate">2026-07</span><span class="wtitle">Why understanding how agents think makes you a better product manager</span><span class="wsource">Notion</span></a>
+<a class="wrow" href="writing/decide-what-a-good-answer-is-before-you-build-the-agent.html"><span class="wdate">2026-10</span><span class="wplate wplate--0" aria-hidden="true"><span class="wplate-k">01</span><span class="wplate-g">D</span></span><span class="wtitle">Define a good answer before you build a shopping agent</span></a>
+<a class="wrow" href="writing/copy-the-rule-not-the-screen.html"><span class="wdate">2026-08</span><span class="wplate wplate--1" aria-hidden="true"><span class="wplate-k">02</span><span class="wplate-g">C</span></span><span class="wtitle">Copy rules, not screens</span></a>
+<a class="wrow" href="writing/evals-are-the-new-requirements-doc.html"><span class="wdate">2026-07</span><span class="wplate wplate--2" aria-hidden="true"><span class="wplate-k">03</span><span class="wplate-g">E</span></span><span class="wtitle">Evals are the new requirements doc</span></a>
+<a class="wrow" href="case-studies/b2b-buying-stack.html"><span class="wdate">2026-10</span><span class="wplate wplate--0" aria-hidden="true"><span class="wplate-k">04</span><span class="wplate-g">G</span></span><span class="wtitle">Guide: How to build a B2B buying stack on composable or SAP Commerce</span></a>
+<a class="wrow" href="writing/the-loop-was-never-about-checkout.html"><span class="wdate">2026-07</span><span class="wplate wplate--1" aria-hidden="true"><span class="wplate-k">05</span><span class="wplate-g">T</span></span><span class="wtitle">The loop was never about checkout</span></a>
+<a class="wrow" href="writing/why-understanding-how-agents-think-makes-you-a-better-product-manager.html"><span class="wdate">2026-07</span><span class="wplate wplate--2" aria-hidden="true"><span class="wplate-k">06</span><span class="wplate-g">W</span></span><span class="wtitle">Why understanding how agents think makes you a better product manager</span><span class="wsource">Notion</span></a>
 <!-- LATEST_WRITING_END -->
       </div>
       <a href="writing.html" class="see-all-link" style="margin-top:1.5rem;">See all writing &#8594;</a>

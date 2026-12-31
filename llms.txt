@@ -72,10 +72,12 @@ Education: Bachelor of Engineering, Information Technology, Chhattisgarh Swami V
 
 ## Projects
 
-Personal projects on GitHub and product pages on this site.
+Personal projects on GitHub and standalone product pages.
 
 <!-- PROJECT_LIST_START -->
-- [Custom AI Autocorrect for Keychron](https://utkarshakumar.github.io/custom-ai-autocorrect-keychron/): Free, open source autocorrect firmware for wired Keychron keyboards. A compact v18 weighted-edit decoder fixes typos at full typing speed, leaves code and commands alone, keeps VIA and Keychron Launcher working, and runs offline on Mac, Windows, Linux, and iPad.
+- [Understudy](https://getunderstudy.github.io/): Rehearse job interviews, salary talks, pitches, and hard feedback out loud with a local voice partner, then get director's notes.
+- [Custom AI Autocorrect for Keychron](https://keychron-autocorrect.github.io/): Free, open source autocorrect firmware for wired Keychron keyboards. A compact v18 weighted-edit decoder fixes typos at full typing speed, leaves code and commands alone, keeps VIA and Keychron Launcher working, and runs offline on Mac, Windows, Linux, and iPad.
+- [NuPhy Halo65 HE autocorrect](https://halo65-autocorrect.github.io/): On-keyboard autocorrect for Halo65 HE. Try the typing preview, then flash v6 from your own Chrome, test, and revert.
 - [ShopSense AI](https://github.com/UtkarshaKumar/shopsense-ai): A shopping assistant demo. An agent searches an electronics catalogue and answers with products, comparisons, or bundles.
 - [B2B Commerce SEO Lab](https://github.com/UtkarshaKumar/b2b-commerce-seo-best-practices): A working B2B store with 360 products in English and French that shows SEO for category and product pages.
 - [PageSmith](https://github.com/UtkarshaKumar/pagesmith): A Mac app that opens any HTML file, lets you edit it like a document, and saves it back cleanly.

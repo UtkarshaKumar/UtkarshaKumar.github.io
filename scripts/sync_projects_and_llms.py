@@ -28,11 +28,27 @@ HOMEPAGE_PROJECT_COUNT = 3
 # First-party product pages on this site, shown before the GitHub repos.
 LOCAL_PROJECTS = [
     {
+        "name": "Understudy",
+        "href": "https://getunderstudy.github.io/",
+        "url": "https://getunderstudy.github.io/",
+        "description": "Rehearse job interviews, salary talks, pitches, and hard feedback out loud with a local voice partner, then get director's notes.",
+        "tag": "Mac app",
+        "tag_color": "#E1242B",
+    },
+    {
         "name": "Custom AI Autocorrect for Keychron",
-        "href": "custom-ai-autocorrect-keychron/index.html",
-        "url": SITE_URL + "custom-ai-autocorrect-keychron/",
+        "href": "https://keychron-autocorrect.github.io/",
+        "url": "https://keychron-autocorrect.github.io/",
         "description": "Free, open source autocorrect firmware for wired Keychron keyboards. A compact v18 weighted-edit decoder fixes typos at full typing speed, leaves code and commands alone, keeps VIA and Keychron Launcher working, and runs offline on Mac, Windows, Linux, and iPad.",
         "tag": "QMK",
+        "tag_color": "#F0B323",
+    },
+    {
+        "name": "NuPhy Halo65 HE autocorrect",
+        "href": "https://halo65-autocorrect.github.io/",
+        "url": "https://halo65-autocorrect.github.io/",
+        "description": "On-keyboard autocorrect for Halo65 HE. Try the typing preview, then flash v6 from your own Chrome, test, and revert.",
+        "tag": "Firmware",
         "tag_color": "#F0B323",
     },
 ]

@@ -1753,3 +1753,20 @@ html[data-motion="calm"] body.ws .ws-char-chips {
 html[data-motion="calm"] body.ws .ws-char-text { transition-duration: 180ms; }
 html[data-motion="still"] body.ws .ws-char-meter { display: none; }
 html[data-motion="still"] body.ws .ws-char-caret { display: none; }
+
+/* Companion polish: one index across chips and notes, no loader in Calm, compact mobile */
+body.ws .ws-char-chip { transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; }
+body.ws .ws-char-chip.is-active { border-color: var(--red); color: var(--ink); background: var(--paper); }
+body.ws .ws-char-chip.is-active .ws-char-chip-k { background: var(--red); color: var(--tag-ink); }
+html[data-motion="calm"] body.ws .ws-char-meter { display: none; }
+@media (max-width: 600px) {
+  body.ws .ws-companion { margin-top: 1.9rem; }
+  body.ws .ws-companion-card { padding: 0.7rem; }
+  body.ws .ws-char-avatar { width: 64px; height: 64px; }
+  body.ws .ws-char-chips { flex-direction: row; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.55rem; }
+  body.ws .ws-char-chip { font-size: 0.66rem; padding: 0.28rem 0.6rem 0.28rem 0.3rem; }
+  body.ws .ws-char-chip:nth-child(1),
+  body.ws .ws-char-chip:nth-child(2),
+  body.ws .ws-char-chip:nth-child(3) { margin-left: 0; rotate: 0deg; }
+  body.ws .ws-char-line { font-size: 0.94rem; }
+}

@@ -539,11 +539,12 @@
     var countEl = root.querySelector('[data-ws-char-count]');
     var meterEl = root.querySelector('[data-ws-char-meter]');
     var clockEl = root.querySelector('[data-ws-char-clock]');
+    var chipEls = Array.prototype.slice.call(root.querySelectorAll('.ws-char-chip'));
     if (!textEl) return;
 
     var LINES = [
-      "Reading how businesses buy online: the B2B buying stack, step by step.",
       "Testing agent evals: what a reply must prove before it ships.",
+      "Reading how businesses buy online: the B2B buying stack, step by step.",
       "Mapping 11 markets for a healthcare distributor's B2B commerce platform."
     ];
     var CYCLE = 6500;
@@ -564,6 +565,9 @@
       if (srEl) srEl.textContent = LINES[index];
       if (countEl) countEl.textContent = pad(index + 1) + ' / ' + pad(LINES.length);
       if (meterEl) meterEl.style.transform = 'scaleX(0)';
+      chipEls.forEach(function (chip, i) {
+        chip.classList.toggle('is-active', i === index);
+      });
     }
 
     function stop() {

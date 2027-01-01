@@ -264,3 +264,8 @@ body.ws .cn-buy .btn-primary {
   body.ws .cn-hero-grid .hero-cta .btn-primary,
   body.ws .cn-hero-grid .hero-cta .btn-ghost { width: 100%; }
 }
+@media (max-width: 768px) {
+  .cn-shot { overflow: hidden; padding: 0.5rem; }
+  .cn-shot img { width: 150%; max-width: none; margin-left: -42%; }
+  .cn-shot figcaption { padding-top: 0.55rem; }
+}

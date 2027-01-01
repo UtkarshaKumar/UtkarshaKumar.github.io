@@ -157,3 +157,14 @@ The three standalone product sites were updated locally in their own repos, not 
 Shared product layer details: `product-shell.css` maps product variables (`--bg`, `--surface`, `--accent`, and others) to world-state tokens, reskins cards, buttons, inputs, and footer to Field Atlas, and restores the shell base rules (nav, mobile menu, skip link) that live in the personal `styles.css`. Each site's old blanket reduced-motion block is gated by `html:not([data-motion-override])` so Full and Calm override OS Reduce Motion.
 
 Verified at 1280x900 and 390x844 across all five standalone pages plus CloudNest: menu hidden on desktop, equal hamburger lines, mobile dial cloned into the menu, no horizontal overflow, zero console errors. Typing preview works on Halo and Keychron; Understudy gate validation returns the Gmail error without navigating. Publishing each product site still needs explicit approval.
+
+### Product page critique round
+
+Fresh-context critic scored the rendered product pages 6/10 and named three gaps. Applied two:
+
+1. Keychron moved the live typing preview into the hero, prefilled with `teh`, and cut the hero to two buttons (Try the typing preview, Install & Restore guide) with Check and Source as text links. The field sits at y 508 to 620 on 1280x900 and y 576 to 688 on 390x844; pressing Space fixes `teh` to `the`.
+2. CloudNest crops the welcome screenshot to the right panel at 390px and shortens the caption to "The CloudNest welcome screen."
+
+Rejected: removing the shared author rail. The update brief was to bring product pages onto the world-state system, so the rail, field light, and motion contract stay.
+
+Critique: 6/10 after 1 round. Remaining gap is the intentional shared rail; page-specific proof and readability fixes applied.

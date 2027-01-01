@@ -61,13 +61,13 @@ Education: Bachelor of Engineering, Information Technology, Chhattisgarh Swami V
 ## Writing
 
 <!-- WRITING_LIST_START -->
-- [Define a good answer before you build a shopping agent](https://utkarshakumar.github.io/writing/decide-what-a-good-answer-is-before-you-build-the-agent.html): published 2026-10
-- [Copy rules, not screens](https://utkarshakumar.github.io/writing/copy-the-rule-not-the-screen.html): published 2026-08
-- [Evals are the new requirements doc](https://utkarshakumar.github.io/writing/evals-are-the-new-requirements-doc.html): published 2026-07
-- [The loop was never about checkout](https://utkarshakumar.github.io/writing/the-loop-was-never-about-checkout.html): published 2026-07
-- [Why understanding how agents think makes you a better product manager](https://utkarshakumar.github.io/writing/why-understanding-how-agents-think-makes-you-a-better-product-manager.html): published 2026-07
-- [I built a tool that writes action items from my meetings so I don't have to](https://utkarshakumar.github.io/writing/i-built-a-tool-that-writes-action-items-of-my-meetings-so-i-don-t-have.html): published 2026-07
-- [The invisible hand: from active transactions to outcome-based agentic commerce](https://utkarshakumar.github.io/writing/the-invisible-hand-from-active-transactions-to-outcome-based-agentic-c.html): published 2026-03
+- [Define a good answer before you build a shopping agent](https://utkarshakumar.github.io/writing/decide-what-a-good-answer-is-before-you-build-the-agent.html)
+- [Copy rules, not screens](https://utkarshakumar.github.io/writing/copy-the-rule-not-the-screen.html)
+- [Evals are the new requirements doc](https://utkarshakumar.github.io/writing/evals-are-the-new-requirements-doc.html)
+- [The loop was never about checkout](https://utkarshakumar.github.io/writing/the-loop-was-never-about-checkout.html)
+- [Why understanding how agents think makes you a better product manager](https://utkarshakumar.github.io/writing/why-understanding-how-agents-think-makes-you-a-better-product-manager.html)
+- [I built a tool that writes action items from my meetings so I don't have to](https://utkarshakumar.github.io/writing/i-built-a-tool-that-writes-action-items-of-my-meetings-so-i-don-t-have.html)
+- [The invisible hand: from active transactions to outcome-based agentic commerce](https://utkarshakumar.github.io/writing/the-invisible-hand-from-active-transactions-to-outcome-based-agentic-c.html)
 <!-- WRITING_LIST_END -->
 
 ## Projects

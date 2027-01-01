@@ -15,7 +15,7 @@ Scale: Standard (static site, shared shell, instruments, no GPU dependency)
 
 ## Governing idea
 
-The site is a field atlas. A persistent left rail holds place, time, and light. One field-light dial retints paper, contour lines, accent, and readout across every page; on mobile the same dial lives inside the menu. The user can choose full, calm, or still motion at any time, except that a reduced-motion device starts in and holds Still. The content stays still; the world changes around it.
+The site is a field atlas. A persistent left rail holds place, time, and light. One field-light dial retints paper, contour lines, accent, and readout across every page; on mobile the same dial lives inside the menu. The user can choose full, calm, or still motion at any time. Full is the default for everyone, including devices with OS Reduce Motion on; only an explicit choice changes it. The content stays still; the world changes around it.
 
 Motion has three behavior contracts. Full drifts the contour field, eases pointer parallax, and animates page transitions. Calm holds the geometry steady, moves it directly with the pointer, and uses 180ms fades. Still freezes the field, ignores pointer input, and makes every transition instant.
 
@@ -23,7 +23,7 @@ Motion has three behavior contracts. Full drifts the contour field, eases pointe
 
 | Switch | Values | Default | Storage | Control label |
 | --- | --- | --- | --- | --- |
-| Motion | full, calm, still | reduced-motion device is locked to still; otherwise stored or URL, else full | ws-motion and ?motion= | Full, Calm, Still |
+| Motion | full, calm, still | full; stored or URL value applies only when explicitly chosen | ws-motion and ?motion= | Full, Calm, Still |
 | Theme | light, dark | saved theme else light | theme | Toggle theme |
 | Sound | none | off | none | not used |
 | Input | pointer, touch, keyboard | detected | automatic | dial supports drag and keys |
@@ -33,7 +33,7 @@ Motion has three behavior contracts. Full drifts the contour field, eases pointe
 | Field | Type | Values | URL or storage | Drives |
 | --- | --- | --- | --- | --- |
 | theme | string | light, dark | storage `theme` | token set, canvas color, icons |
-| motion | enum | full, calm, still | storage plus URL (ignored under reduced motion) | canvas loop, pointer easing, transitions, CSS duration, sample strip |
+| motion | enum | full, calm, still | storage plus URL (applied only with an explicit choice) | canvas loop, pointer easing, transitions, CSS duration, sample strip |
 | lightAuto | bool | true, false | storage plus URL | dial follows Bengaluru time |
 | lightHour | number | 0 to 24 | storage plus URL `light` | resolved light state |
 | lightName | enum | dawn, day, dusk, night | html data-light | CSS tokens, canvas amplitude, readout |
@@ -58,7 +58,7 @@ Combinatorial reach: 4 lights x 2 themes x 3 motion budgets x 8 page templates =
 | Theme toggle | pointer and keyboard | theme | button aria-label Toggle theme | light, dark |
 | Search | Cmd/Ctrl K, click, typing | route query | existing dialog with combobox semantics | existing search index |
 | Reading progress | scroll | read position | aria-hidden progress line | 0 to 1 |
-| Field canvas | pointer and scroll at full; direct pointer at calm; none at still | lightName, motion | decorative canvas aria-hidden | animate loop only at full; idles on calm and still, hidden tab, reduced motion |
+| Field canvas | pointer and scroll at full; direct pointer at calm; none at still | lightName, motion | decorative canvas aria-hidden | animate loop only at full; idles on calm and still, hidden tab |
 
 Remove list: duplicate hero dial removed; hero portrait plate removed and moved to About as a small labelled drawing; mobile header reduced from five controls to name and menu; no cursor follower, no audio autoplay, no WebGL dependency, no decorative marquee. Every animated surface maps to state and has a still state.
 
@@ -86,7 +86,7 @@ Remove list: duplicate hero dial removed; hero portrait plate removed and moved 
 | --- | --- | --- |
 | View transitions | API missing or unsupported | Normal navigation; state persists in storage |
 | Field canvas | Canvas unavailable | Glow gradient and static paper still show |
-| Motion | Still, reduced-motion, hidden tab | Canvas stops, transitions collapse, content unchanged |
+| Motion | Still, hidden tab | Canvas stops, transitions collapse, content unchanged |
 | Dial | JS blocked | Content, links, theme bootstrap, and nav still work |
 | Search | Index fetch fails | Dialog still opens with empty results, existing behavior |
 
@@ -97,7 +97,7 @@ Remove list: duplicate hero dial removed; hero portrait plate removed and moved 
 - [x] Light dial changes tokens, canvas, labels, and URL; presets and keyboard work; Auto resets.
 - [x] Motion and theme controls change state, ARIA, and storage.
 - [x] Three motion contracts are distinct: Full drifts and eases, Calm holds geometry steady with direct pointer and quick fades, Still freezes and goes instant.
-- [x] Still mode and reduced motion keep content and navigation. Reduced motion at CSS and JS both hold Still; stored and URL choices cannot re-enable motion.
+- [x] Still mode keeps content and navigation. OS Reduce Motion does not change the default; explicit Full, Calm, or Still choices persist and apply at CSS and JS.
 - [x] Boundary round-trip: `?light=8.49` stays dawn at 08:29 with aria-valuenow 8.49 after URL rewrite. URL and storage keep up to two decimals without lossy rounding.
 - [x] Clock and Auto dial refresh together every 20 seconds.
 - [x] Rendered contrast: faint labels pass AA in all light states; About fact labels no longer inherit white from legacy `nth-child` rules.

@@ -850,9 +850,4 @@ html.js .cs-step { transition: opacity .4s ease, transform .4s ease; }
   .scheduler-embed iframe { height: 800px; }
   .profile-tag { left: -8px; top: -14px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html:not([data-motion-override]) *,
-  html:not([data-motion-override]) *::before,
-  html:not([data-motion-override]) *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  html.js:not([data-motion-override]) .cs-step.cs-wait { opacity: 1; transform: none; }
-}
+html[data-motion="still"] .cs-step.cs-wait { opacity: 1; transform: none; }

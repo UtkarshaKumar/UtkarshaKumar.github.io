@@ -85,11 +85,11 @@
   </script>
 
   <meta name="color-scheme" content="light dark">
-  <script>(function(){var d=document.documentElement,t,l,m,o;try{t=localStorage.getItem('theme');l=localStorage.getItem('ws-light');m=localStorage.getItem('ws-motion');o=localStorage.getItem('ws-motion-override')==='true'}catch(e){}if(t==='dark')d.classList.add('dark');if(l)d.setAttribute('data-light',l);var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(r&&!o)d.setAttribute('data-motion','still');else if(m)d.setAttribute('data-motion',m);if(o)d.setAttribute('data-motion-override','true');d.classList.add('js')})();</script>
+  <script>(function(){var d=document.documentElement,t,l,m,o;try{t=localStorage.getItem('theme');l=localStorage.getItem('ws-light');m=localStorage.getItem('ws-motion');o=localStorage.getItem('ws-motion-override')==='true'}catch(e){}if(t==='dark')d.classList.add('dark');if(l)d.setAttribute('data-light',l);d.setAttribute('data-motion',o&&(m==='full'||m==='calm'||m==='still')?m:'full');if(o)d.setAttribute('data-motion-override','true');d.classList.add('js')})();</script>
   <link rel="preload" href="fonts/bricolage-grotesque/BricolageGrotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-sans/InstrumentSans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css?v=20270111">
-  <link rel="stylesheet" href="assets/world-state.css?v=20270112">
+  <link rel="stylesheet" href="assets/styles.css?v=20270114">
+  <link rel="stylesheet" href="assets/world-state.css?v=20270114">
 </head>
 
 <body class="ws" data-template="home">
@@ -397,7 +397,7 @@
       });
     }
   </script>
-  <script src="assets/world-state.js?v=20270110" defer></script>
+  <script src="assets/world-state.js?v=20270114" defer></script>
   <script src="assets/search.js" defer></script>
 </body>
 </html>

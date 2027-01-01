@@ -56,7 +56,6 @@
     lightName: 'ws-light'
   };
   var MOTIONS = ['full', 'calm', 'still'];
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var save = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
   var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
@@ -102,15 +101,15 @@
   var storedOverride = read(STORE.motionOverride) === 'true';
 
   var state = {
-    motion: reduced ? 'still' : 'full',
+    motion: 'full',
     motionOverride: storedOverride,
     lightAuto: true,
     lightHour: 12
   };
 
-  // OS Reduce Motion sets the default (Still). An explicit in-page choice overrides it.
+  // Full is the default for everyone. Only an explicit in-page choice overrides it.
   var storedMotion = read(STORE.motion);
-  if (storedMotion && MOTIONS.indexOf(storedMotion) !== -1 && (!reduced || storedOverride)) state.motion = storedMotion;
+  if (storedOverride && storedMotion && MOTIONS.indexOf(storedMotion) !== -1) state.motion = storedMotion;
   if (params.get('motion') && MOTIONS.indexOf(params.get('motion')) !== -1) {
     state.motion = params.get('motion');
     state.motionOverride = true;
@@ -185,7 +184,7 @@
     var q = new URLSearchParams(window.location.search);
     if (state.lightAuto) q.delete('light');
     else q.set('light', formatHour(state.lightHour));
-    if (state.motion === (reduced ? 'still' : 'full')) q.delete('motion');
+    if (state.motion === 'full') q.delete('motion');
     else q.set('motion', state.motion);
     var query = q.toString();
     var next = window.location.pathname + (query ? '?' + query : '') + window.location.hash;

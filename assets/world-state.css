@@ -1597,19 +1597,6 @@ html[data-motion="still"]::view-transition-new(*) {
   .ws-motion-readout { margin-top: 0.55rem; padding-top: 0.55rem; gap: 0.35rem; }
   .ws-motion-sample { height: 16px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html:not([data-motion-override]) .ws-dial-thumb,
-  html:not([data-motion-override]) body.ws *,
-  html:not([data-motion-override]) body.ws *::before,
-  html:not([data-motion-override]) body.ws *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-  html:not([data-motion-override]) ::view-transition-old(*),
-  html:not([data-motion-override]) ::view-transition-new(*),
-  html:not([data-motion-override]) ::view-transition-group(*) { animation: none !important; }
-}
 
 /* ===== FIELD COMPANION: profile character with typed field notes ===== */
 body.ws .ws-companion {

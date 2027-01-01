@@ -143,3 +143,17 @@ Commit `bcfd684` adds three layers from the live research pass on Pangram Pangra
 - **Hamburger fix:** all three lines are equal at rest in `assets/styles.css`, all HTML pages, and `scripts/sync_writing.py`; hover morph removed. Asset stamps: `styles.css?v=20270111`, `world-state.css?v=20270112`.
 
 Verified with Playwright at 1280x900, 390x844, 375x667, and 768x1024: no horizontal overflow, no console errors, no plate or title overlap. Computed styles confirm Full, Calm, and Still animation names, durations, and sprite eye transforms. Surface audit now reports 22 of 22 signals OK. Evidence: `BUILD/holotable/artifacts/character-motion-image-research.md`, `new-desk-hero.png`, `new-desk-writing.png`, `new-dark-writing.png`, `new-mob-fold-390.png`, `new-mob-writing-390.png`.
+
+## Product pages on the world-state shell (Jan 1 2027)
+
+CloudNest (`cloudnest/index.html`) now uses the shared `assets/styles.css` and `assets/world-state.css` with state tokens only. Its copy, Gumroad link, requirements, limits, and FAQ are preserved. The old 841-line standalone stylesheet is replaced by a 300-line product layer (`cloudnest/css/styles.css`). Verified at 1280x900 and 390x844: rail, dial, motion contract, theme, mobile menu, no horizontal overflow, zero console errors.
+
+The three standalone product sites were updated locally in their own repos, not pushed:
+
+- `BUILD/keyboard-ai-launch/standalone/publish/keychron-site`: index and install pages, `css/world-state.css`, `css/product-shell.css`, `js/world-state.js`, `fonts/et-book`. Fixed the pre-existing preset playback bug in `js/try-it.js` (focus cancelled playback before it started).
+- `BUILD/keyboard-ai-launch/standalone/publish/halo65-site`: index and install pages, same shared layer.
+- `BUILD/understudy/standalone/publish/understudy-site`: index page, same shared layer; cloned from live `getunderstudy/getunderstudy.github.io`.
+
+Shared product layer details: `product-shell.css` maps product variables (`--bg`, `--surface`, `--accent`, and others) to world-state tokens, reskins cards, buttons, inputs, and footer to Field Atlas, and restores the shell base rules (nav, mobile menu, skip link) that live in the personal `styles.css`. Each site's old blanket reduced-motion block is gated by `html:not([data-motion-override])` so Full and Calm override OS Reduce Motion.
+
+Verified at 1280x900 and 390x844 across all five standalone pages plus CloudNest: menu hidden on desktop, equal hamburger lines, mobile dial cloned into the menu, no horizontal overflow, zero console errors. Typing preview works on Halo and Keychron; Understudy gate validation returns the Gmail error without navigating. Publishing each product site still needs explicit approval.

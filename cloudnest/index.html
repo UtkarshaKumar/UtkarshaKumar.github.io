@@ -6,115 +6,214 @@
   <title>CloudNest: recover recently deleted iCloud Drive files for Mac</title>
   <meta name="description" content="CloudNest is a Mac app that recovers recently deleted iCloud Drive files and folders in bulk and restores them to their original folders. No server, no telemetry.">
   <link rel="canonical" href="https://utkarshakumar.github.io/cloudnest/">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){var d=document.documentElement,t,l,m,o;try{t=localStorage.getItem('theme');l=localStorage.getItem('ws-light');m=localStorage.getItem('ws-motion');o=localStorage.getItem('ws-motion-override')==='true'}catch(e){}if(t==='dark')d.classList.add('dark');if(l)d.setAttribute('data-light',l);var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(r&&!o)d.setAttribute('data-motion','still');else if(m)d.setAttribute('data-motion',m);if(o)d.setAttribute('data-motion-override','true');d.classList.add('js')})();</script>
+  <link rel="preload" href="../fonts/bricolage-grotesque/BricolageGrotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/instrument-sans/InstrumentSans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css?v=20270111">
+  <link rel="stylesheet" href="../assets/world-state.css?v=20270112">
+  <link rel="stylesheet" href="css/styles.css?v=20270113">
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./">
-        <span class="brand-cap" aria-hidden="true">CN</span>
-        <span>CloudNest</span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#how-it-works">How it works</a>
-        <a href="#benefits">What it does</a>
-        <a href="#limits">What it can't do</a>
-        <a href="#get-it">Get it</a>
-        <a href="../contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
 
-  <main>
-    <div class="wrap">
-      <section class="hero" style="border-top:none;">
-        <div class="hero-grid">
-          <div>
-            <div class="eyebrow">Mac app &middot; Apple Silicon</div>
-            <h1>Bring back deleted iCloud Drive files, in bulk.</h1>
-            <p class="hero-lead">
-              CloudNest finds the files and folders you recently deleted from iCloud Drive and restores them to their original folder structure, instead of recovering them one at a time on icloud.com.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" id="buy-hero" href="https://utkarshsingh87.gumroad.com/l/cloudnest">View CloudNest on Gumroad</a>
-              <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
-            </div>
-          </div>
-          <figure class="shot">
-            <img src="assets/cloudnest-welcome.png" alt="CloudNest welcome screen: Recover deleted iCloud Drive files, with a Start Recovery button and a six-step sidebar from Start to Done" width="1040" height="760">
-            <figcaption>The CloudNest welcome screen. Six steps: Start, Sign In, Scan, Review, Restore, Done.</figcaption>
-          </figure>
+<body class="ws" data-template="product">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <aside class="ws-rail" aria-label="CloudNest index">
+    <a class="ws-mark" href="index.html" aria-label="CloudNest">
+      <span class="ws-mark-glyph" aria-hidden="true">CN</span>
+      <span class="ws-mark-name">CloudNest</span>
+    </a>
+    <p class="ws-rail-kicker">Recover recently deleted iCloud Drive files, in bulk.</p>
+    <p class="ws-rail-coords">Mac app &middot; Apple Silicon<br>by Utkarsha Kumar</p>
+    <nav class="ws-rail-nav" aria-label="Sections">
+      <a href="#how-it-works" data-nav="how"><span>01</span>How it works</a>
+      <a href="#benefits" data-nav="benefits"><span>02</span>What it does</a>
+      <a href="#limits" data-nav="limits"><span>03</span>What it can't do</a>
+      <a href="#requirements" data-nav="requirements"><span>04</span>Requirements</a>
+      <a href="#get-it" data-nav="get"><span>05</span>Get CloudNest</a>
+      <a href="../projects.html" data-nav="work"><span>06</span>All work</a>
+    </nav>
+    <div class="ws-rail-foot">
+      <div class="ws-rail-clock"><span>Local time</span><span id="ws-clock">--:-- IST</span></div>
+      <div class="ws-dial" data-ws-dial>
+        <div class="ws-dial-top"><span class="ws-label">Field light</span><span class="ws-dial-value" data-ws-light-name>Day</span></div>
+        <div class="ws-dial-track" role="slider" tabindex="0" aria-label="Field light, hour of day" aria-valuemin="0" aria-valuemax="24" aria-valuenow="12" aria-valuetext="Day light">
+          <span class="ws-dial-fill"></span>
+          <span class="ws-dial-thumb"></span>
         </div>
-      </section>
+        <div class="ws-dial-ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+        <div class="ws-dial-actions">
+          <button type="button" data-ws-light-preset="6.5">Dawn</button>
+          <button type="button" data-ws-light-preset="12">Day</button>
+          <button type="button" data-ws-light-preset="18">Dusk</button>
+          <button type="button" data-ws-light-preset="22">Night</button>
+          <button type="button" data-ws-light-auto aria-pressed="true">Auto</button>
+        </div>
+      </div>
+    </div>
+  </aside>
 
-      <section id="how-it-works">
+  <nav id="top">
+    <div class="nav-inner">
+      <div class="nav-brand-group">
+        <a href="index.html" class="nav-brand">CloudNest</a>
+        <span class="nav-role">Mac app</span>
+      </div>
+      <div class="nav-links">
+        <a href="https://github.com/UtkarshaKumar" target="_blank" rel="noopener" class="nav-btn" title="GitHub" aria-label="GitHub">
+          <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <div class="ws-contract ws-contract--desktop" role="group" aria-label="Motion budget">
+          <button type="button" data-motion-set="full" aria-pressed="true">Full</button>
+          <button type="button" data-motion-set="calm" aria-pressed="false">Calm</button>
+          <button type="button" data-motion-set="still" aria-pressed="false">Still</button>
+        </div>
+        <button class="nav-btn" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-moon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+      <button class="nav-toggle" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+          <path class="toggle-line line-top" d="M2,7 L22,7"/>
+          <path class="toggle-line line-mid" d="M2,12 L22,12"/>
+          <path class="toggle-line line-bot" d="M2,17 L22,17"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu">
+      <div class="mobile-role">CloudNest &middot; Mac app</div>
+      <div class="mobile-theme-row">
+        <span>Theme</span>
+        <button class="mobile-theme-btn" id="mobileThemeToggle" aria-label="Toggle theme">
+          <svg class="icon-moon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg>
+          <span id="mobileThemeLabel">Dark</span>
+        </button>
+      </div>
+      <div class="ws-mobile-motion">
+        <span>Motion</span>
+        <div class="ws-contract ws-contract--mobile" role="group" aria-label="Motion budget">
+          <button type="button" data-motion-set="full" aria-pressed="true">Full</button>
+          <button type="button" data-motion-set="calm" aria-pressed="false">Calm</button>
+          <button type="button" data-motion-set="still" aria-pressed="false">Still</button>
+        </div>
+      </div>
+      <a href="#how-it-works">How it works</a>
+      <a href="#benefits">What it does</a>
+      <a href="#limits">What it can't do</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#get-it">Get CloudNest</a>
+      <a href="../projects.html" class="m-accent">All work &#8599;</a>
+      <a href="../contact.html" class="m-accent">Contact &#8599;</a>
+      <a href="mailto:pnlutkarsh@gmail.com" class="m-accent">Email</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header id="hero">
+      <div class="hero-inner cn-hero-grid">
+        <div class="hero-content">
+          <p class="ws-hero-eyebrow"><span>Mac app &middot; Apple Silicon</span><span>v0.1.6</span></p>
+          <h1 class="hero-h1"><span class="h1-first">Bring back deleted</span> <span class="h1-last">iCloud Drive files, in bulk.</span></h1>
+          <p class="hero-sub">
+            CloudNest finds the files and folders you recently deleted from iCloud Drive and restores them to their original folder structure, instead of recovering them one at a time on icloud.com.
+          </p>
+          <div class="hero-cta">
+            <a class="btn-primary" id="buy-hero" href="https://utkarshsingh87.gumroad.com/l/cloudnest">View CloudNest on Gumroad</a>
+            <a class="btn-ghost" href="#how-it-works">See how it works</a>
+          </div>
+          <p class="hero-trust">Bulk recovery &middot; Original folders &middot; No server, no telemetry</p>
+        </div>
+        <figure class="cn-shot">
+          <img src="assets/cloudnest-welcome.png" alt="CloudNest welcome screen: Recover deleted iCloud Drive files, with a Start Recovery button and a six-step sidebar from Start to Done" width="1040" height="760">
+          <figcaption>The CloudNest welcome screen. Six steps: Start, Sign In, Scan, Review, Restore, Done.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section id="how-it-works" class="alt">
+      <div class="container">
+        <span class="section-label">How it works</span>
         <h2 class="section-title">How it works</h2>
-        <p class="section-sub">You sign in on Apple's own page, CloudNest does the tedious part, and you decide what comes back.</p>
-        <div class="steps-grid">
-          <div class="benefit-item">
+        <p class="section-desc">You sign in on Apple's own page, CloudNest does the tedious part, and you decide what comes back.</p>
+        <div class="cn-grid cn-grid--3">
+          <article class="cn-card">
+            <span class="cn-num">01</span>
             <h3>Sign in to iCloud</h3>
             <p>CloudNest opens Apple's own iCloud sign-in page in Google Chrome. Your Apple ID password and two-factor code go to Apple's page, not into a CloudNest form.</p>
-          </div>
-          <div class="benefit-item">
+          </article>
+          <article class="cn-card">
+            <span class="cn-num">02</span>
             <h3>Scan Recently Deleted</h3>
             <p>It lists the files and folders currently sitting in iCloud Drive's Recently Deleted area, so you can see what is still recoverable.</p>
-          </div>
-          <div class="benefit-item">
+          </article>
+          <article class="cn-card">
+            <span class="cn-num">03</span>
             <h3>Review and restore</h3>
             <p>Pick what you want back. CloudNest restores it in batches and puts items back in their original folders.</p>
-          </div>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="benefits">
+    <section id="benefits">
+      <div class="container">
+        <span class="section-label">What it does</span>
         <h2 class="section-title">What it does for you</h2>
-        <div class="benefit-grid">
-          <div class="benefit-item">
+        <div class="cn-grid cn-grid--3">
+          <article class="cn-card">
             <h3>Bulk recovery</h3>
             <p>Recover many deleted files and whole folders in one run instead of clicking through them individually.</p>
-          </div>
-          <div class="benefit-item">
+          </article>
+          <article class="cn-card">
             <h3>Original folder structure</h3>
             <p>Restored items go back where they were, so your folders look the way they did before the deletion.</p>
-          </div>
-          <div class="benefit-item">
+          </article>
+          <article class="cn-card">
             <h3>Sign-in stays on Apple's page</h3>
             <p>You authenticate on Apple's iCloud login in Chrome. CloudNest never asks you to type your Apple ID password into the app.</p>
-          </div>
-          <div class="benefit-item">
+          </article>
+          <article class="cn-card">
             <h3>Session kept in memory</h3>
             <p>The signed-in session lives in memory while the app runs and is not written out as a saved login.</p>
-          </div>
-          <div class="benefit-item">
+          </article>
+          <article class="cn-card">
             <h3>No server, no telemetry</h3>
             <p>There is no CloudNest server and no analytics. The app runs on your Mac and talks to iCloud, nothing else.</p>
-          </div>
-          <div class="benefit-item">
+          </article>
+          <article class="cn-card">
             <h3>Calm, step-by-step flow</h3>
             <p>A guided six-step flow, so you always know whether you are signing in, scanning, reviewing, or restoring.</p>
-          </div>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="limits">
+    <section id="limits" class="alt">
+      <div class="container">
+        <span class="section-label">Limits</span>
         <h2 class="section-title">What it can't do</h2>
-        <p class="section-sub">Read this before you buy. CloudNest only restores what iCloud Drive itself still holds.</p>
-        <div class="card-subtle">
-          <ul class="limit-list">
+        <p class="section-desc">Read this before you buy. CloudNest only restores what iCloud Drive itself still holds.</p>
+        <div class="cn-panel">
+          <ul class="cn-list">
             <li>It can only restore items that are still in iCloud Drive's Recently Deleted. Items past Apple's retention window are gone, and no tool can bring them back.</li>
             <li>It cannot recover app data that never synced to iCloud Drive, for example notebooks lost after a device failure, such as GoodNotes data that was never uploaded.</li>
             <li>It does not recover files from your Mac's local Trash or from a backup.</li>
           </ul>
         </div>
-        <div class="note-banner">
+        <div class="cn-note">
           <strong>Not sure?</strong> Open iCloud Drive on icloud.com, go to <em>Recently Deleted</em>, and check whether your files are listed. If they are, CloudNest can restore them.
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="requirements">
+    <section id="requirements">
+      <div class="container">
+        <span class="section-label">Requirements</span>
         <h2 class="section-title">Requirements and first launch</h2>
-        <div class="table-wrap">
-          <table>
+        <div class="cn-table-wrap">
+          <table class="cn-table">
             <tbody>
               <tr><td><strong>Mac</strong></td><td>Apple Silicon (M1 or newer)</td></tr>
               <tr><td><strong>macOS</strong></td><td>macOS 14 or later</td></tr>
@@ -123,58 +222,109 @@
             </tbody>
           </table>
         </div>
-        <div class="note-banner">
+        <div class="cn-note">
           <strong>Heads-up on first launch:</strong> CloudNest is not notarized by Apple yet. After dragging it to Applications, run this once in Terminal before opening it:
           <code class="cmd">xattr -cr /Applications/CloudNest.app</code>
           The Gumroad page repeats these instructions.
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="get-it">
+    <section id="get-it" class="alt">
+      <div class="container">
+        <span class="section-label">Get it</span>
         <h2 class="section-title">Get CloudNest</h2>
-        <p class="section-sub">Purchase and download are on Gumroad.</p>
-        <div class="card">
-          <div class="buy-bar" style="margin-top:0;padding-top:0;border-top:none;">
-            <div>
-              <div class="price-tag">Available on Gumroad</div>
-              <div class="price-note">Apple Silicon Mac &middot; macOS 14+ &middot; Chrome required</div>
-            </div>
-            <a class="btn btn-primary" id="gumroad-buy-btn" href="https://utkarshsingh87.gumroad.com/l/cloudnest">View on Gumroad</a>
+        <p class="section-desc">Purchase and download are on Gumroad.</p>
+        <div class="cn-buy">
+          <div>
+            <div class="cn-price-tag">Available on Gumroad</div>
+            <div class="cn-price-note">Apple Silicon Mac &middot; macOS 14+ &middot; Chrome required</div>
           </div>
+          <a class="btn-primary" id="gumroad-buy-btn" href="https://utkarshsingh87.gumroad.com/l/cloudnest">View on Gumroad</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="faq">
+    <section id="faq">
+      <div class="container">
+        <span class="section-label">Questions</span>
         <h2 class="section-title">Questions</h2>
-        <details>
-          <summary>Does CloudNest see my Apple ID password?</summary>
-          <p>No. You sign in on Apple's own iCloud sign-in page in Chrome. The password and two-factor code are entered there, not into CloudNest.</p>
-        </details>
-        <details>
-          <summary>Does it send my files or data anywhere?</summary>
-          <p>There is no CloudNest server and no telemetry or analytics. The app talks to iCloud from your Mac and keeps the session in memory.</p>
-        </details>
-        <details>
-          <summary>How long do deleted files stay recoverable?</summary>
-          <p>That is up to Apple's Recently Deleted retention window for iCloud Drive. Once Apple has permanently removed an item, CloudNest cannot restore it. Try soon after a deletion.</p>
-        </details>
-        <details>
-          <summary>My notes or app data disappeared after a device broke. Will it help?</summary>
-          <p>Only if those files were synced to iCloud Drive and are still in Recently Deleted. Data that never synced, or that lived only on the broken device, is outside what CloudNest can reach.</p>
-        </details>
-      </section>
-    </div>
+        <div class="cn-faq">
+          <details>
+            <summary>Does CloudNest see my Apple ID password?</summary>
+            <p>No. You sign in on Apple's own iCloud sign-in page in Chrome. The password and two-factor code are entered there, not into CloudNest.</p>
+          </details>
+          <details>
+            <summary>Does it send my files or data anywhere?</summary>
+            <p>There is no CloudNest server and no telemetry or analytics. The app talks to iCloud from your Mac and keeps the session in memory.</p>
+          </details>
+          <details>
+            <summary>How long do deleted files stay recoverable?</summary>
+            <p>That is up to Apple's Recently Deleted retention window for iCloud Drive. Once Apple has permanently removed an item, CloudNest cannot restore it. Try soon after a deletion.</p>
+          </details>
+          <details>
+            <summary>My notes or app data disappeared after a device broke. Will it help?</summary>
+            <p>Only if those files were synced to iCloud Drive and are still in Recently Deleted. Data that never synced, or that lived only on the broken device, is outside what CloudNest can reach.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
+  <footer id="contact">
+    <div class="footer-inner">
       <div>
-        <strong>Built by Utkarsha Kumar.</strong> Independent software, not affiliated with or endorsed by Apple. iCloud and Apple are trademarks of Apple Inc.
+        <p class="footer-name">CloudNest</p>
+        <p class="footer-role">Built by Utkarsha Kumar. Independent software, not affiliated with or endorsed by Apple. iCloud and Apple are trademarks of Apple Inc.</p>
       </div>
-      <div>
-        Questions? Contact <a href="mailto:pnlutkarsh@gmail.com">pnlutkarsh@gmail.com</a> or use the <a href="../contact.html">site contact page</a>.
+      <div class="footer-links">
+        <a href="../contact.html" class="footer-link footer-contact">Contact</a>
+        <a href="../projects.html" class="footer-link">Projects</a>
+        <a href="mailto:pnlutkarsh@gmail.com" class="footer-link">Email</a>
+        <a href="https://utkarshsingh87.gumroad.com/l/cloudnest" class="footer-link">Gumroad</a>
       </div>
+      <p class="footer-copy">&copy; 2026 Utkarsha Kumar &middot; All rights reserved</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var label = document.getElementById('mobileThemeLabel');
+      function applyTheme(t) {
+        if (t === 'dark') { html.classList.add('dark'); if (label) label.textContent = 'Light'; }
+        else { html.classList.remove('dark'); if (label) label.textContent = 'Dark'; }
+      }
+      function toggle() {
+        var next = html.classList.contains('dark') ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      }
+      var saved; try { saved = localStorage.getItem('theme'); } catch (e) {}
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+      var btn = document.getElementById('themeToggle');
+      var mbtn = document.getElementById('mobileThemeToggle');
+      if (btn) btn.addEventListener('click', toggle);
+      if (mbtn) mbtn.addEventListener('click', toggle);
+    })();
+
+    var burger = document.getElementById('hamburger');
+    var mMenu = document.getElementById('mobile-menu');
+    if (burger && mMenu) {
+      burger.addEventListener('click', function () {
+        var isOpen = burger.classList.toggle('open');
+        mMenu.classList.toggle('open');
+        burger.setAttribute('aria-expanded', isOpen);
+      });
+      mMenu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          burger.classList.remove('open');
+          mMenu.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  </script>
+  <script src="../assets/world-state.js?v=20270110" defer></script>
 </body>
 </html>
